@@ -1,4 +1,4 @@
-package database2.lab9;
+package database2.quizproject;
 
 import java.io.FileInputStream;
 import java.io.IOException;
