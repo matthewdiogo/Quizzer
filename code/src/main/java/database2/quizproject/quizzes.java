@@ -1,12 +1,15 @@
 package database2.quizproject;
 
-public class quizzes {
+public class Quizzes {
 
+    // fields
     private int quizId;
     private String title;
     private int createdBy;
 
-    public quizzes(int quizId, String title, int createdBy) {
+    // constructors
+    public Quizzes(){}
+    public Quizzes(int quizId, String title, int createdBy) {
         this.quizId = quizId;
         this.title = title;
         this.createdBy = createdBy;

@@ -2,11 +2,14 @@ package database2.quizproject;
 
 public class User {
     
+    // fields
     private int userId;
     private String username;
     private String password;
     private boolean isAdmin;
 
+    // constructors
+    public User() {}
     public User(int userId, String username, String password, boolean isAdmin) {
         this.userId = userId;
         this.username = username;

@@ -1,0 +1,78 @@
+package database2.quizproject;
+
+public class Scores {
+    
+    // fields
+    private int scoreId;
+    private int userId;
+    private int quizId;
+    private int points;
+    private int time_taken;
+
+    // constrcutors
+    public Scores() {}
+    public Scores(int scoreId, int userId, int quizId, int points, int time_taken) {
+        this.scoreId = scoreId;
+        this.userId = userId;
+        this.quizId = quizId;
+        this.points = points;
+        this.time_taken = time_taken;
+    }
+
+    // Getters and Setters methods for all fields
+
+    // userId
+    public int getUserId() {
+        return userId;
+    }
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    // quizId
+    public int getQuizId() {
+        return quizId;
+    }
+    public void setQuizId(int quizId) {
+        this.quizId = quizId;
+    }
+
+    // scoreId
+    public int getScoreId() {
+        return scoreId;
+    }
+    public void setScoreId(int scoreId) {
+        this.scoreId = scoreId;
+    }
+
+    // points
+    public int getPoints() {
+        return points;
+    }
+    public void setPoints(int points) {
+        this.points = points;
+    }
+
+    // time_taken
+    public int getTime() {
+        return time_taken;
+    }
+    public void setTime(int time_taken) {
+        this.time_taken = time_taken;
+    }
+
+    // toString
+    @Override
+    public String toString() {
+        String s = "User{ userId: "+userId+", scoreId: "+scoreId+", isQuiz: " +quizId+ ", Points: " +points+ " Time: " +time_taken+
+        "}";
+        return s;
+    }
+
+
+
+
+
+
+    
+}
