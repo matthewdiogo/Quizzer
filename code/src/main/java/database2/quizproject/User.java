@@ -9,13 +9,21 @@ public class User {
     private boolean isAdmin;
 
     // constructors
-    public User() {}
+    // public User() {}
+    // for account creation
+    public User(String username, String password, boolean isAdmin) {
+        this.username = username;
+        this.password = password;
+        this.isAdmin = isAdmin;
+    }
+    // for account authentication
     public User(int userId, String username, String password, boolean isAdmin) {
         this.userId = userId;
         this.username = username;
         this.password = password;
         this.isAdmin = isAdmin;
     }
+
 
     // Getters and Setters methods for all fields
 

@@ -1,5 +1,7 @@
 package database2.quizproject;
 
+import java.util.List;
+
 public class Scores {
     
     // fields
@@ -59,6 +61,17 @@ public class Scores {
     }
     public void setTime(int time_taken) {
         this.time_taken = time_taken;
+    }
+
+
+    public static void printList(List<Scores> scores) {
+        
+        for (Scores s : scores) {
+                System.out.println("User ID: " + s.getUserId() + 
+                                   ", Quiz ID: " + s.getQuizId() + 
+                                   ", Points: " + s.getPoints() + 
+                                   ", Time: " + s.getTime());
+        }
     }
 
     // toString

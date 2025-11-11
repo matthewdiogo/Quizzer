@@ -8,11 +8,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import javax.sql.DataSource;
 
-public class UsersDao {
+public class UsersDAO {
     
     // database connect
     private DbConnection db;
-    public UsersDao(DbConnection db) {
+    public UsersDAO(DbConnection db) {
         this.db = db;
     }
 
@@ -33,11 +33,18 @@ public class UsersDao {
         // query
         String sql = "INSERT INTO users (username, password, is_admin) VALUES (?, ?, ?)";
         try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+             PreparedStatement ps = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, user.getUsername());
                 ps.setString(2, user.getPassword());
                 ps.setBoolean(3, user.isAdmin());
                 ps.executeUpdate();
+
+                // for generated keys
+                ResultSet rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    int genID = rs.getInt(1); // gets the data from the first column, i.e., the id
+                    user.setUserId(genID);
+                } // so using generated keys, we can now properly display the generated user id
         }
     }
 
@@ -75,7 +82,7 @@ public class UsersDao {
                 ResultSet rs = ps.executeQuery();
                 while (rs.next()) {
                     results.add(new User(
-                        rs.getInt("user_id"),
+                        //rs.getInt("user_id"),
                         rs.getString("username"),
                         rs.getString("password"),
                         rs.getBoolean("is_admin")
@@ -97,7 +104,7 @@ public class UsersDao {
             ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     users.add(new User(
-                        rs.getInt("user_id"),
+                        //rs.getInt("user_id"),
                         rs.getString("username"),
                         rs.getString("password"),
                         rs.getBoolean("is_admin")
@@ -107,5 +114,35 @@ public class UsersDao {
 
         return users;
     }
+
+    // User authentication
+    public User getUserAuth(String username, String password) throws SQLException {
+        
+        String sql = "SELECT user_id, username, password, is_admin FROM users where username = ? AND password = ?";
+        try(
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+        ) {
+            ps.setString(1, username);
+            ps.setString(2, password);
+
+            ResultSet rs = ps.executeQuery();
+        
+            if (rs.next()) {
+                return new User(
+                    rs.getInt("user_id"),
+                    rs.getString("username"),
+                    rs.getString("password"),
+                    rs.getBoolean("is_admin")
+                );  
+            
+            } else {
+                return null;
+            }
+
+
+        }
+    }
+
 
 }
