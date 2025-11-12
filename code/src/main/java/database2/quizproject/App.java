@@ -17,6 +17,7 @@ public class App {
 
         // add also db conffig? optional?
         // add quiz game banner
+        // small commit each time
 
         System.out.println("Hi welcome to quizzer!");
         System.out.println("");
