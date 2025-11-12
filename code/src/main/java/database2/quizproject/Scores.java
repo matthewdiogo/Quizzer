@@ -63,7 +63,7 @@ public class Scores {
         this.time_taken = time_taken;
     }
 
-
+    // prints the contents of a given Scores list
     public static void printList(List<Scores> scores) {
         
         for (Scores s : scores) {

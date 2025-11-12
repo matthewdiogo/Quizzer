@@ -5,26 +5,6 @@ import java.util.Scanner;
 
 
 public class App {
-
-
-    /*
-     * Creating a new user account.
-     * Login with a user account.
-     * As an admin:
-        * Create questions with a different number of options. Be prepared to show creating questions with 2 or more options. There should be no limit.
-        * Creating quizzes with a different number of questions. Be prepared to show quizzes with many questions added. There should be no limit.
-        * List all users.
-        * Make a user an admin.
-        * Delete a user.
-     * As a player:        
-        * List quizzes that are available to play.
-        * Playing a quiz.
-        * Viewing the score of quizzes taken by the player.
-        * Viewing the leaderboard for a specific quiz.
-        * Show multiple players.
-        * Show ranking when 2 or more players have the same score different completion times.
-     */
-
     // Main
     public static void main( String[] args ) throws SQLException {
 
@@ -83,34 +63,16 @@ public class App {
 
                 User userAuth = userDao.getUserAuth(username, pass);
                 if (userAuth == null) {
+                    // inconrrect login
                     System.out.println("Error! Username or Password invalid!");
                 } else {
+                    // Correct login!
                     System.out.println("Login succesful! Welcome back :"+userAuth.getUsername());
 
                     // play loop
                     boolean loggedIn = true;
-                    while (loggedIn) {
-                        playMenu();
-                        int playChoice = reader.nextInt();
-                        reader.nextLine();
-
-                        if (playChoice == 1) {
-                            // add quiz-taking
-                        } else if (playChoice == 2) {
-                            List<Scores> scores = scoresDao.getScoresByUser(userAuth.getUserId());
-                            Scores.printList(scores);
-                        } else if (playChoice == 3) {
-                            List<Scores> scores = scoresDao.getTop3();
-                            Scores.printList(scores);
-                        } else if (playChoice == 4) {
-                            System.out.println("Logging out...");
-                            loggedIn = false; // exit
-                        } else {
-                            System.out.println("Invalid choice!, Please try again.");
-                        } // add exceptions and loops, and input exception
-
-
-                    }
+                    checkAdmin(userAuth, loggedIn);
+                    
 
 
                 }
@@ -135,7 +97,87 @@ public class App {
         
     }
 
-    public static void playMenu() {
+
+
+
+
+
+    // game method for admin select
+    public static void checkAdmin(User userAuth, boolean loggedIn) throws SQLException {
+
+        DbConnection db = new DbConnection();
+        ScoresDAO scoresDao = new ScoresDAO(db);
+
+        if (userAuth.isAdmin() == true) {
+                int adminChoice = adminSelect();
+        } else {
+                playerGame(userAuth, loggedIn); // get too player game
+                // need to go back to maine menu!!!!!!!!!!
+
+        } // add exceptions and loops, and input exception
+    
+        
+    }
+
+        // game method for player menu
+    public static void playerGame(User userAuth, boolean loggedIn) throws SQLException {
+
+        DbConnection db = new DbConnection();
+        ScoresDAO scoresDao = new ScoresDAO(db);
+
+        while (loggedIn) {
+
+            int playChoice = playerMenu();
+
+            if (playChoice == 1) {
+                // add quiz-taking
+            } else if (playChoice == 2) {
+                List<Scores> scores = scoresDao.getScoresByUser(userAuth.getUserId());
+                Scores.printList(scores);
+            } else if (playChoice == 3) {
+                List<Scores> scores = scoresDao.getTop3();
+                Scores.printList(scores);
+            } else if (playChoice == 4) {
+                System.out.println("Logging out...");
+                loggedIn = false; // exit
+            } else {
+                System.out.println("Invalid choice!, Please try again.");
+            } // add exceptions and loops, and input exception
+    
+        }
+    }
+
+    // game method for player menu
+    public static void adminGame(User userAuth, boolean loggedIn) throws SQLException {
+
+        DbConnection db = new DbConnection();
+        ScoresDAO scoresDao = new ScoresDAO(db);
+
+        while (loggedIn) {
+
+            int playChoice = playerMenu();
+
+            if (playChoice == 1) {
+                                // add quiz-taking
+            } else if (playChoice == 2) {
+                List<Scores> scores = scoresDao.getScoresByUser(userAuth.getUserId());
+                Scores.printList(scores);
+            } else if (playChoice == 3) {
+                List<Scores> scores = scoresDao.getTop3();
+                Scores.printList(scores);
+            } else if (playChoice == 4) {
+                System.out.println("Logging out...");
+                loggedIn = false; // exit
+            } else {
+                System.out.println("Invalid choice!, Please try again.");
+            } // add exceptions and loops, and input exception
+    
+        }
+    }
+
+    public static int playerMenu() {
+
+        Scanner reader = new Scanner(System.in);
 
         System.out.println("Player Menu:");
         System.out.println("1. Take Quiz");
@@ -144,6 +186,43 @@ public class App {
         System.out.println("4. Logout");
         System.out.println("");
         System.out.println("Enter your option:");
+
+        int choice = reader.nextInt();
+        reader.nextLine();
+        return choice;
+
+    }
+
+    public static int adminSelect() {
+
+        Scanner reader = new Scanner(System.in);
+
+        System.out.println("1. Player Menu");
+        System.out.println("2. Admin Menu");
+        System.out.println("");
+        System.out.println("Enter your option:");
+
+        int choice = reader.nextInt();
+        reader.nextLine();
+        return choice;
+
+    }
+
+    public static int adminMenu() {
+
+        Scanner reader = new Scanner(System.in);
+
+        System.out.println("Player Menu:");
+        System.out.println("1. Manage Users");
+        System.out.println("2. Manage Quizzes");
+        System.out.println("3. View My Quizzes");
+        System.out.println("4. Logout");
+        System.out.println("");
+        System.out.println("Enter your option:");
+
+        int choice = reader.nextInt();
+        reader.nextLine();
+        return choice;
 
     }
 
