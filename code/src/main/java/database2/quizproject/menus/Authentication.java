@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import database2.quizproject.classes.User;
 import database2.quizproject.dao.UsersDAO;
+import database2.quizproject.util.ColorCodes;
 import database2.quizproject.util.InputHandling;
 
 public class Authentication {
@@ -12,20 +13,28 @@ public class Authentication {
     // Sign Up
     public static void signUp(Scanner reader, UsersDAO dao) throws SQLException {
 
+        ColorCodes.clearScreen();
+
         // ask user
-        String username = InputHandling.stringVerify(reader, "Enter a username");
+        String username = InputHandling.stringVerify(reader, "Enter a username:");
+        ColorCodes.clearScreen();
 
         // checkUsername not in use
         while (dao.usernameExist(username)) {
             username = InputHandling.stringVerify(reader, "Username already in use! Try another: ");
+            ColorCodes.clearScreen();
         }
 
         // passwords, and check match
-        String passFirst = InputHandling.stringVerify(reader, "Enter a password");
-        String passConfirm = InputHandling.stringVerify(reader, "Confirm password");
+        String passFirst = InputHandling.stringVerify(reader, "Enter a password:");
+        ColorCodes.clearScreen();
+        String passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
+        ColorCodes.clearScreen();
         while (!(passFirst.equals(passConfirm))) {
             passFirst = InputHandling.stringVerify(reader, "Passwords don't match, enter a new password:");
-            passConfirm = InputHandling.stringVerify(reader, "Confirm password");
+            ColorCodes.clearScreen();
+            passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
+            ColorCodes.clearScreen();
         }
 
         // create a user obj with gatherede info
@@ -50,14 +59,19 @@ public class Authentication {
     // Log In
     public static void logIn(Scanner reader, UsersDAO dao) {
 
+        ColorCodes.clearScreen();
+		
+
         // enter username
         System.out.println("Enter your username:");
         String username = reader.nextLine().trim();
+        ColorCodes.clearScreen();
 
         // enter & mask password
         System.out.println("Enter your password:");
         char pw[] = System.console().readPassword();
         String pass = new String(pw).trim();
+        ColorCodes.clearScreen();
 
         try {
             User userAuth = dao.getUserAuth(username, pass);

@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import database2.quizproject.classes.User;
 import database2.quizproject.dao.ScoresDAO;
+import database2.quizproject.util.ColorCodes;
 import database2.quizproject.util.DbConnection;
 import database2.quizproject.util.InputHandling;
 
@@ -40,10 +41,12 @@ public class AdminMenu {
                 // goes to player game, not yet implemented
             // Go to admin menu
             } else if (choice == 2) {
+                ColorCodes.clearScreen();
                 adminMenu(reader, userAuth);
             }
             // Exit
             else if (choice == 3) {
+                ColorCodes.clearScreen();
                 System.out.println("Logging out...");
                 break;
             }
@@ -63,15 +66,18 @@ public class AdminMenu {
             
             // Manage users
             if (choice == 1) {
+                ColorCodes.clearScreen();
                 UserManager.menu(reader, userAuth);
 
             // Manage Quizzes or view my quizzes
             } else if (choice == 2) {
+                ColorCodes.clearScreen();
                 QuizManager.menu(reader, userAuth);
                 
             }
             // Go back
             else if (choice == 3) {
+                ColorCodes.clearScreen();
                 System.out.println("Leaving admin menu...");
                 adminMenu = false;
             }
