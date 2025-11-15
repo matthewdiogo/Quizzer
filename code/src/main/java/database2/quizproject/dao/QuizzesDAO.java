@@ -1,4 +1,4 @@
-package database2.quizproject;
+package database2.quizproject.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -6,6 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import database2.quizproject.classes.Quizzes;
+import database2.quizproject.util.DbConnection;
 
 public class QuizzesDAO {
 

@@ -1,4 +1,4 @@
-package database2.quizproject;
+package database2.quizproject.classes;
 
 public class User {
     
@@ -56,7 +56,7 @@ public class User {
         return isAdmin;
     }
     public void setAdmin(boolean admin) {
-        isAdmin = admin;
+        this.isAdmin = admin;
     }
 
     // toString

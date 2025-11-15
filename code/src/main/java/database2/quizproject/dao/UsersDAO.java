@@ -1,9 +1,13 @@
-package database2.quizproject;
+package database2.quizproject.dao;
 import java.io.*;
 import java.sql.*;
 import java.sql.Date;
 import java.util.*;
 import org.postgresql.ds.PGSimpleDataSource;
+
+import database2.quizproject.classes.User;
+import database2.quizproject.util.DbConnection;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import javax.sql.DataSource;
@@ -93,6 +97,60 @@ public class UsersDAO {
         return results;
     }
 
+    // username exists
+    public boolean usernameExist(String username) throws SQLException {
+
+        if (username == null || username.trim().isEmpty()) {
+            throw new IllegalArgumentException("Username cant be empty!");
+        }
+
+        String sql = "SELECT 1 FROM users WHERE username = ?";
+
+        try (
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+            ) {
+
+                ps.setString(1, username);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    return true; // username exists
+                } else {
+                    return false; // username available
+                } 
+                
+            }
+
+    }
+
+        public boolean userIDExists(int id) throws SQLException {
+
+        // validation
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid user id. Must be 1 and up");
+        }
+
+        String sql = "SELECT 1 FROM users WHERE user_id = ?";
+
+        try (
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+            ) {
+
+                ps.setInt(1, id);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    return true; // username exists
+                } else {
+                    return false; // username available
+                } 
+                
+            }
+
+    }
+
     // List all users
     public List<User> getAllUsers() throws SQLException {
         List<User> users = new ArrayList<>();
@@ -104,7 +162,7 @@ public class UsersDAO {
             ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     users.add(new User(
-                        //rs.getInt("user_id"),
+                        rs.getInt("user_id"),
                         rs.getString("username"),
                         rs.getString("password"),
                         rs.getBoolean("is_admin")
@@ -113,6 +171,11 @@ public class UsersDAO {
             }
 
         return users;
+    }
+
+    // number of total users
+    public int totalUserNum() throws SQLException {
+         return getAllUsers().size();
     }
 
     // User authentication
@@ -141,6 +204,20 @@ public class UsersDAO {
             }
 
 
+        }
+    }
+
+    // make a user admin
+    public void promote(int userId) throws SQLException {
+
+        String sql = "UPDATE users SET is_admin = true WHERE user_id = ?";
+
+        try(
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+        ) {
+            ps.setInt(1, userId);
+            ps.executeUpdate();
         }
     }
 

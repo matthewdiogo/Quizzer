@@ -1,4 +1,4 @@
-package database2.quizproject;
+package database2.quizproject.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -6,6 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
+import database2.quizproject.classes.Questions;
+import database2.quizproject.util.DbConnection;
 
 public class QuestionsDAO {
 
@@ -73,7 +76,8 @@ public class QuestionsDAO {
                     results.add(new Questions(
                         rs.getInt("question_id"),
                         rs.getString("question_text"),
-                        rs.getString("question_type")
+                        rs.getString("question_type"),
+                        rs.getInt("createdBy")
                     ));
                 }
             }
@@ -95,7 +99,8 @@ public class QuestionsDAO {
                     question.add(new Questions(
                         rs.getInt("question_id"),
                         rs.getString("question_text"),
-                        rs.getString("question_type")
+                        rs.getString("question_type"),
+                        rs.getInt("createdBy")
                     ));
                 }
             }

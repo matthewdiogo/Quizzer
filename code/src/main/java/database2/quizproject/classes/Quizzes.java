@@ -1,4 +1,4 @@
-package database2.quizproject;
+package database2.quizproject.classes;
 
 public class Quizzes {
 

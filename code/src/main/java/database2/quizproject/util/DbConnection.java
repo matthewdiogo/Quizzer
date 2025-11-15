@@ -1,4 +1,4 @@
-package database2.quizproject;
+package database2.quizproject.util;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -41,7 +41,7 @@ public class DbConnection {
     return pgds;
   }
 
-  protected Connection getConnection() throws SQLException {
+  public Connection getConnection() throws SQLException { // changed to public from protected
     return ds.getConnection();
   }
 
