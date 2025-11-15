@@ -51,18 +51,18 @@ public class Authentication {
     public static void logIn(Scanner reader, UsersDAO dao) {
 
         // enter username
-        System.out.println("Enter a username");
+        System.out.println("Enter your username:");
         String username = reader.nextLine().trim();
 
         // enter & mask password
-        System.out.println("Enter a password:");
+        System.out.println("Enter your password:");
         char pw[] = System.console().readPassword();
         String pass = new String(pw).trim();
 
         try {
             User userAuth = dao.getUserAuth(username, pass);
             if (userAuth == null) {
-                // inconrrect login
+                // incorrect login
                 System.out.println("Error! Username or Password invalid!");
             } else {
                 // Correct login!
@@ -74,7 +74,7 @@ public class Authentication {
 
         } catch (SQLException e) {
                 System.out.println("Error during login: " + e.getMessage());
-            }
+        }
 
     }
     

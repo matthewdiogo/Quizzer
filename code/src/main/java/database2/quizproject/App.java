@@ -27,7 +27,7 @@ public class App {
         // game banner (tbd)
         System.out.println("Hi welcome to quizzer!");
 
-        // game loop
+        // Start game loop
         boolean mainMenu = true;
         while (mainMenu) {
             // Main Menu

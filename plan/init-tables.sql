@@ -1,4 +1,3 @@
-
 -- Users Table
 CREATE TABLE users (
     user_id SERIAL PRIMARY KEY,
@@ -46,7 +45,7 @@ CREATE TABLE options (
 CREATE TABLE answers (
     answer_id SERIAL PRIMARY KEY,
     question_id INT NOT NULL REFERENCES questions(question_id) ON DELETE CASCADE,
-    option_id INT REFERENCES options(option_id) ON DELETE CASCADE,
+    option_id INT REFERENCES options(option_id) ON DELETE SET NULL,
     answer_text TEXT
 );
 

@@ -62,5 +62,3 @@
     -- Add the score for a player's quiz attempt, and the time taken to complete.
 	insert into scores (user_id, quiz_id, points, time_taken)
 	values (1, 1, 69, 69);
-
-	

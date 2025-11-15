@@ -11,19 +11,16 @@ import database2.quizproject.util.InputHandling;
 
 public class AdminMenu {
 
-    // will send user to the correct menu select either admin options or 
-
-    // if the user is admin, 
+    // will send user to the correct menu select either admin options
     public static void checkAdmin(Scanner reader, User userAuth) throws SQLException {
 
-        DbConnection db = new DbConnection();
-        ScoresDAO scoresDao = new ScoresDAO(db);
+        // DbConnection db = new DbConnection();
 
         if (userAuth.isAdmin() == true) {
                adminSelect(reader, userAuth);
 
         } else {
-                // playerGame(reader, userAuth); // get too player game
+            // playerGame(reader, userAuth); // get to player game
         }
     }
 
@@ -51,7 +48,6 @@ public class AdminMenu {
                 break;
             }
         }
-
     }
 
     public static void adminMenu(Scanner reader, User userAuth) throws SQLException {
@@ -61,17 +57,17 @@ public class AdminMenu {
         boolean adminMenu = true;
         while (adminMenu) {
 
-            // Admin menu
+            // Welcome to admin menu
             System.out.println("Admin Menu:");
-            // int choice = InputHandling.intRange(reader, "\n1. List all users\n2. Promote a user\n3. Delete a user\n4. Create a Question\n5. Create a Quiz\n6. Go back.", 1, 6);
-            int choice = InputHandling.intRange(reader, "\n1. Manage Users\n2. Manage Quizzes / View My Quizzes\n3. Go back", 1, 3);
+            int choice = InputHandling.intRange(reader, "\n1. Manage Users\n2. Manage Quizzes\n3. Go back", 1, 3);
             
-            //Manage usersMenu
+            // Manage users
             if (choice == 1) {
-                UserManage.manageUserMenu(reader, userAuth);
+                UserManager.menu(reader, userAuth);
 
             // Manage Quizzes or view my quizzes
             } else if (choice == 2) {
+                QuizManager.menu(reader, userAuth);
                 
             }
             // Go back

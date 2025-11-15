@@ -9,10 +9,10 @@ import database2.quizproject.dao.UsersDAO;
 import database2.quizproject.util.DbConnection;
 import database2.quizproject.util.InputHandling;
 
-public class UserManage {
+public class UserManager {
 
     // manage user Menu
-    public static void manageUserMenu(Scanner reader, User userAuth) throws SQLException {
+    public static void menu(Scanner reader, User userAuth) throws SQLException {
 
         DbConnection db = new DbConnection();
         UsersDAO dao = new UsersDAO(db);
@@ -23,7 +23,7 @@ public class UserManage {
 
             // users menu
             System.out.println("Manage Users:");
-            int choice = InputHandling.intRange(reader, "\n1. List all users\n2. Promote a user\n3. Delete a user\n4. Go back.", 1, 4);
+            int choice = InputHandling.intRange(reader, "\n1. List all users\n2. Promote a user\n3. Delete a user\n4. Go back", 1, 4);
             
             // List all users
             if (choice == 1) {
