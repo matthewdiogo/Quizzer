@@ -1,16 +1,11 @@
 package database2.quizproject.dao;
-import java.io.*;
+
 import java.sql.*;
-import java.sql.Date;
+
 import java.util.*;
-import org.postgresql.ds.PGSimpleDataSource;
 
 import database2.quizproject.classes.User;
 import database2.quizproject.util.DbConnection;
-
-import java.io.FileInputStream;
-import java.io.IOException;
-import javax.sql.DataSource;
 
 public class UsersDAO {
     
@@ -124,7 +119,7 @@ public class UsersDAO {
 
     }
 
-        public boolean userIDExists(int id) throws SQLException {
+    public boolean userIDExists(int id) throws SQLException {
 
         // validation
         if (id <= 0) {
@@ -142,9 +137,9 @@ public class UsersDAO {
                 ResultSet rs = ps.executeQuery();
 
                 if (rs.next()) {
-                    return true; // username exists
+                    return true; // userid exists
                 } else {
-                    return false; // username available
+                    return false; // userid available
                 } 
                 
             }

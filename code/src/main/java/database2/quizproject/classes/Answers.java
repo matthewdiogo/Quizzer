@@ -4,18 +4,30 @@ public class Answers {
 
     // fields
     private int answerId;
-    private int questoinId;
+    private int questionId;
     private int optionId;
     private String answer_text;
 
     // constructors
     public Answers(){}
-    public Answers(int answerId, int questoinId, int optionId, String answer_text) {
+    public Answers(int answerId, int questionId, int optionId, String answer_text) {
         this.answerId = answerId;
-        this.questoinId = questoinId;
+        this.questionId = questionId;
         this.optionId = optionId;
         this.answer_text = answer_text;
     }
+    // for insert with options
+    public Answers(int questionId, int optionId, String answer_text) {
+        this.questionId = questionId;
+        this.optionId = optionId;
+        this.answer_text = answer_text;
+    }
+    // for short answer insert
+    public Answers(int questionId, String answer_text) {
+        this.questionId = questionId;
+        this.answer_text = answer_text;
+    }
+
 
     // Getters and Setters methods for all fields
 
@@ -27,12 +39,12 @@ public class Answers {
         this.answerId = answerId;
     }
 
-    // questoinId
+    // questionId
     public int getQuestionId() {
-        return questoinId;
+        return questionId;
     }
-    public void setQuestionId(int questoinId) {
-        this.questoinId = questoinId;
+    public void setQuestionId(int questionId) {
+        this.questionId = questionId;
     }
 
     // optionId
@@ -54,7 +66,7 @@ public class Answers {
     // toString
     @Override
     public String toString() {
-        String s = "User{ AnswerId: "+answerId+", QuestionID: "+questoinId+ ", OptionID: "+optionId+ ", Answer text: "+answer_text+"}";
+        String s = "User{ AnswerId: "+answerId+", QuestionID: "+questionId+ ", OptionID: "+optionId+ ", Answer text: "+answer_text+"}";
         return s;
     }
 

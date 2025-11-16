@@ -1,27 +1,22 @@
 package database2.quizproject.menus;
 
 import java.sql.SQLException;
-import java.util.List;
 import java.util.Scanner;
 
 import database2.quizproject.classes.User;
-import database2.quizproject.dao.ScoresDAO;
 import database2.quizproject.util.ColorCodes;
-import database2.quizproject.util.DbConnection;
 import database2.quizproject.util.InputHandling;
 
 public class AdminMenu {
 
     // will send user to the correct menu select either admin options
     public static void checkAdmin(Scanner reader, User userAuth) throws SQLException {
-
-        // DbConnection db = new DbConnection();
-
+        
         if (userAuth.isAdmin() == true) {
                adminSelect(reader, userAuth);
 
         } else {
-            // playerGame(reader, userAuth); // get to player game
+            // playerMenu(reader, userAuth); // get to player game
         }
     }
 

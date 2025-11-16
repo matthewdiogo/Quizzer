@@ -19,7 +19,7 @@ public class AnswersDAO {
     }
 
     // add answer
-    public void addAnswer(Answers answer) throws SQLException {
+    public void addMultiple(Answers answer) throws SQLException {
 
         // validation
         if (answer == null) {
@@ -36,6 +36,30 @@ public class AnswersDAO {
                 ps.setInt(1, answer.getQuestionId());
                 ps.setInt(2, answer.getOptionId());
                 ps.setString(3, answer.getAnswer());
+
+            ps.executeUpdate();
+
+           
+        }
+    }
+
+    // add answer
+    public void addShortAnswer(Answers answer) throws SQLException {
+
+        // validation
+        if (answer == null) {
+            throw new IllegalArgumentException("Answer cant be null.");
+        }
+
+        // query
+        String sql = "INSERT INTO answers (question_id, answer_text) VALUES (?, ?)";
+        try (
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+
+                // might have to add some validation here
+                ps.setInt(1, answer.getQuestionId());
+                ps.setString(2, answer.getAnswer());
 
             ps.executeUpdate();
 

@@ -13,6 +13,7 @@ public class App {
     // Main
     public static void main( String[] args ) throws SQLException {
 
+        // clear terminal text
         ColorCodes.clearScreen();
 
         // setup

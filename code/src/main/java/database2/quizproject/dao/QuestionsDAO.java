@@ -28,13 +28,19 @@ public class QuestionsDAO {
         }
 
         // query
-        String sql = "INSERT INTO questions (question_id, question_text, question_type) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO questions (question_text, question_type, created_by) VALUES (?, ?, ?)";
         try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setInt(1, question.getQuestionId());
-                ps.setString(2, question.getQuestionText());
-                ps.setString(3, question.getQuestionType());
+             PreparedStatement ps = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+                ps.setString(1, question.getQuestionText());
+                ps.setString(2, question.getQuestionType());
+                ps.setInt(3, question.createdBy());
                 ps.executeUpdate();
+
+                ResultSet rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                question.setQuestionId(rs.getInt(1));
+            }
         }
     
     }
@@ -77,7 +83,7 @@ public class QuestionsDAO {
                         rs.getInt("question_id"),
                         rs.getString("question_text"),
                         rs.getString("question_type"),
-                        rs.getInt("createdBy")
+                        rs.getInt("created_by")
                     ));
                 }
             }
@@ -100,7 +106,7 @@ public class QuestionsDAO {
                         rs.getInt("question_id"),
                         rs.getString("question_text"),
                         rs.getString("question_type"),
-                        rs.getInt("createdBy")
+                        rs.getInt("created_by")
                     ));
                 }
             }

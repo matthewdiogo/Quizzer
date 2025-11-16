@@ -6,15 +6,22 @@ public class Questions {
     private int questionId;
     private String question_text;
     private String question_type;
-    private int createdBy;
+    private int created_by;
 
     // constructors
     public Questions(){}
-    public Questions(int questionId, String question_text, String question_type, int createdBy) {
+
+    public Questions(int questionId, String question_text, String question_type, int created_by) {
         this.questionId = questionId;
         this.question_text = question_text;
         this.question_type = question_type;
-        this.createdBy = createdBy;
+        this.created_by = created_by;
+    }
+    // load question constructor
+    public Questions(String question_text, String question_type, int created_by) {
+        this.question_text = question_text;
+        this.question_type = question_type;
+        this.created_by = created_by;
     }
 
     // Getters and Setters methods for all fields
@@ -46,10 +53,10 @@ public class Questions {
 
     // createdBy
     public int createdBy() {
-        return createdBy;
+        return created_by;
     }
-    public void setBy(int createdBy) {
-        this.createdBy = createdBy;
+    public void setBy(int created_by) {
+        this.created_by = created_by;
     }
 
     // toString

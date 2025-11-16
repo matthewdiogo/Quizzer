@@ -16,6 +16,13 @@ public class Options {
         this.option_text = option_text;
         this.is_correct = is_correct;
     }
+    //
+    public Options(int questionId, String option_text, boolean is_correct) {
+        this.questionId = questionId;
+        this.option_text = option_text;
+        this.is_correct = is_correct;
+    }
+
 
     // Getters and Setters methods for all fields
 

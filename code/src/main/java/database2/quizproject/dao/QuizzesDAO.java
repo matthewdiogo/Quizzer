@@ -27,19 +27,52 @@ public class QuizzesDAO {
         }
 
         // query
-        String sql = "INSERT INTO quizzes (quiz_id, title, createdBy) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO quizzes (title, created_by) VALUES (?, ?)";
         try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setInt(1, quiz.getQuizId());
-                ps.setString(2, quiz.getTitle());
-                ps.setInt(3, quiz.getCreatedby());
+             PreparedStatement ps = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+                ps.setString(1, quiz.getTitle());
+                ps.setInt(2, quiz.getCreatedBy());
                 ps.executeUpdate();
+
+                // store id
+                ResultSet rs = ps.getGeneratedKeys();
+                if (rs.next()) {
+                    quiz.setQuizId(rs.getInt(1));
+                }
         }
     
     }
 
-    // Delete quiz
-    public void deleteQuiz(int quizId) throws SQLException {
+    // quiz exists
+    public boolean quizIDExists(int id) throws SQLException {
+
+        // validation
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid quiz id. Must be 1 and up");
+        }
+
+        String sql = "SELECT 1 FROM quizzes WHERE quiz_id = ?";
+
+        try (
+            Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)
+            ) {
+
+                ps.setInt(1, id);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    return true; // quiz exists
+                } else {
+                    return false; // quiz doesnt exist available
+                } 
+                
+            }
+
+    }
+
+    // Delete quiz, and make sure in returns the boolean
+    public boolean deleteQuiz(int quizId, int userId) throws SQLException {
 
         // validation
         if (quizId <= 0) {
@@ -47,11 +80,17 @@ public class QuizzesDAO {
         }
 
         // query
-        String sql = "DELETE FROM quizzes WHERE quiz_id = ?";
+        String sql = "DELETE FROM quizzes WHERE quiz_id = ? AND created_by = ?";
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, quizId);
-            ps.executeUpdate();
+            ps.setInt(2, userId);
+
+            // if its the user logged that deleted corrctly
+            int executed = ps.executeUpdate();
+            return executed > 0;
+
+
         }
     }
 

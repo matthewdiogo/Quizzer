@@ -5,14 +5,18 @@ public class Quizzes {
     // fields
     private int quizId;
     private String title;
-    private int createdBy;
+    private int created_by;
 
     // constructors
-    public Quizzes(){}
-    public Quizzes(int quizId, String title, int createdBy) {
+    public Quizzes(int quizId, String title, int created_by) {
         this.quizId = quizId;
         this.title = title;
-        this.createdBy = createdBy;
+        this.created_by = created_by;
+    }
+    // for making a quiz
+    public Quizzes(String title, int created_by) {
+        this.title = title;
+        this.created_by = created_by;
     }
 
     // Getters and Setters methods for all fields
@@ -33,18 +37,18 @@ public class Quizzes {
         this.title = title;
     }
 
-    // createdBy
-    public int getCreatedby() {
-        return createdBy;
+    // created_by
+    public int getCreatedBy() {
+        return created_by;
     }
-    public void setCreatedBy(int createdBy) {
-        this.createdBy = createdBy;
+    public void setCreatedBy(int created_by) {
+        this.created_by = created_by;
     }
 
     // toString
     @Override
     public String toString() {
-        String s = "User{ QuizID: "+quizId+", title: "+title+", Created by:" +createdBy+"}";
+        String s = "User{ QuizID: "+quizId+", title: "+title+", Created by:" +created_by+"}";
         return s;
     }
 
