@@ -19,7 +19,11 @@ public class QuizzesDAO {
         this.db = db;
     }
 
-    // Create quiz
+    
+    /**
+     * takes in a Quizzes object and adds it to the database
+     * method @returns void
+     */
     public void addQuiz(Quizzes quiz) throws SQLException {
 
         // validation, should probably add more later
@@ -44,7 +48,10 @@ public class QuizzesDAO {
     
     }
 
-    // quiz exists
+    /**
+     * takes in a quiz id and checks if it exists in the database
+     * method @returns booelean
+     */
     public boolean quizIDExists(int id) throws SQLException {
 
         // validation
@@ -72,7 +79,10 @@ public class QuizzesDAO {
 
     }
 
-    // Delete quiz, and make sure in returns the boolean
+    /**
+     * takes in a quizId and userId and deletes the quiz from the database
+     * method @returns boolean, true if deleted, false if not
+     */
     public boolean deleteQuiz(int quizId, int userId) throws SQLException {
 
         // validation
@@ -96,7 +106,9 @@ public class QuizzesDAO {
     }
 
 
-    // Find all quizzes, created by a specific user
+    /**
+     * takes in a userId and returns a list of Quizzes created by that user
+     */
     public List<Quizzes> getQuizzesByUser(int user) throws SQLException {
 
         List<Quizzes> quizlist = new ArrayList<>();
@@ -122,7 +134,10 @@ public class QuizzesDAO {
         return quizlist;
     }
 
-    // List all quizzes
+    
+    /**
+     * takes in no parameters and returns a list of all Quizzes in the database
+     */
     public List<Quizzes> getAllQuizzess() throws SQLException {
 
         List<Quizzes> quizlist = new ArrayList<>();
@@ -145,6 +160,10 @@ public class QuizzesDAO {
     }
 
 
+    /**
+     * takes in a quizId and checks if it has questions associated with it
+     * method @returns boolean
+     */
     public boolean quizHasQuestions(int quizId) throws SQLException {
         
         String sql = "SELECT COUNT(*) FROM quiz_questions WHERE quiz_id = ?";
@@ -158,6 +177,9 @@ public class QuizzesDAO {
         }
     }
 
+    /**
+     * takes in a quizId and returns a list of Questions associated with that quiz
+     */
     public List<Questions> getQuestionsInQuiz(int quizId) throws SQLException {
 
     String sql = """

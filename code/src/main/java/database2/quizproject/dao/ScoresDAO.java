@@ -19,13 +19,10 @@ public class ScoresDAO {
     }
 
 
-    // starts a quiz with
+    /**
+     * takes in userId, quizId, points, and time_taken and adds a score to the database
+     */
     public void addScore(int userId, int quizId, int points, double time_taken) throws SQLException {
-
-        // validation, should probably add more later
-        // if (points < 0) {
-        //     throw new IllegalArgumentException("score cant be negative.");
-        // }
 
         String sql = "INSERT INTO scores (user_id, quiz_id, points, time_taken) VALUES (?, ?, ?, ?)";
         try (Connection conn = db.getConnection();
@@ -42,7 +39,9 @@ public class ScoresDAO {
 
 
 
-    // Return all scores, by a specific user
+    /**
+     * takes in a userId and returns a list of Scores by that user
+     */
     public List<Scores> getScoresByUser(int user) throws SQLException {
 
         List<Scores> scoreList = new ArrayList<>();
@@ -71,7 +70,9 @@ public class ScoresDAO {
         return scoreList;
     }
 
-    // Return top 3
+    /**
+     * takes in a quizId and returns a list of top 3 Scores for that quiz
+     */
     public List<Scores> getTop3(int quizId) throws SQLException {
 
         List<Scores> scoreList = new ArrayList<>();
@@ -99,7 +100,10 @@ public class ScoresDAO {
         return scoreList;
     }
 
-    // List all scores
+
+    /**
+     * takes in no parameters and returns a list of all Scores in the database
+     */
     public List<Scores> getAllScores() throws SQLException {
 
         List<Scores> scoreList = new ArrayList<>();

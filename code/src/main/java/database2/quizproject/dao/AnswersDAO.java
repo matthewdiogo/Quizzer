@@ -19,7 +19,10 @@ public class AnswersDAO {
         this.db = db;
     }
 
-    // add answer
+    /**
+     * takes in an Answers object and adds it to the database
+     * method @returns void
+     */
     public void addMultiple(Answers answer) throws SQLException {
 
         // validation
@@ -44,7 +47,10 @@ public class AnswersDAO {
         }
     }
 
-    // add short answer
+    /**
+     * takes in an Answers object and adds it to the database
+     * method @returns void
+     */
     public void addShortAnswer(Answers answer) throws SQLException {
 
         // validation
@@ -69,6 +75,10 @@ public class AnswersDAO {
     }
 
 
+    /**
+     * takes in a questionId and an attempt string and checks if the attempt matches the correct answer
+     * method @returns boolean
+     */
     public boolean isShortCorrect(int questionId, String attempt) throws SQLException {
 
         String sql = "SELECT 1 FROM answers WHERE question_id = ? AND answer_text ILIKE ?";
@@ -87,6 +97,10 @@ public class AnswersDAO {
 
     }
 
+    /**
+     * takes in a questionId and an attempt int and checks if the attempt matches the correct answer
+     * method @returns boolean
+     */
     public boolean isMultipleCorrect(int questionId, int attempt) throws SQLException {
     String sql = "SELECT 1 FROM options WHERE question_id = ? AND option_id = ? AND is_correct = TRUE";
     
@@ -106,7 +120,10 @@ public class AnswersDAO {
 }
 
 
-
+    /**
+     * takes in a questionId and returns a list of options for that question
+     * method @returns List<Options>
+     */
     public List<Options> getOptionsByQuestion(int questionId) throws SQLException {
     List<Options> options = new ArrayList<>();
     String sql = "SELECT option_id, question_id, option_text, is_correct FROM options WHERE question_id = ?";

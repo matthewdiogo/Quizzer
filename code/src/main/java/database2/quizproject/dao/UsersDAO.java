@@ -15,7 +15,9 @@ public class UsersDAO {
         this.db = db;
     }
 
-    // Create user
+    /**
+     * takes in a User object and adds it to the database
+     */
     public void addUser(User user) throws SQLException {
 
         // validation
@@ -47,7 +49,9 @@ public class UsersDAO {
         }
     }
 
-    // Delete user
+    /**
+     * takes in a userId and deletes that user from the database
+     */
     public void deleteUser(int userId) throws SQLException {
 
         // validation
@@ -64,35 +68,11 @@ public class UsersDAO {
         }
     }
 
-    // // Find user
-    // public List<User> findUser(String find) throws SQLException {
-
-    //     if (find == null || find.trim().isEmpty()) {
-    //         throw new IllegalArgumentException("Search cant be empty!");
-    //     }
-
-    //     List<User> results = new ArrayList<>();
-    //     String sql = "SELECT * FROM users WHERE username ILIKE ?";
-
-    //     try (
-    //         Connection conn = db.getConnection();
-    //         PreparedStatement ps = conn.prepareStatement(sql)) {
-    //             ps.setString(1, "%" + find + "%");
-    //             ResultSet rs = ps.executeQuery();
-    //             while (rs.next()) {
-    //                 results.add(new User(
-    //                     //rs.getInt("user_id"),
-    //                     rs.getString("username"),
-    //                     rs.getString("password"),
-    //                     rs.getBoolean("is_admin")
-    //                 ));
-    //             }
-    //         }
-
-    //     return results;
-    // }
-
-    // username exists
+    
+    /**
+     * takes in a username and checks if it exists in the database
+     * method @returns booelean
+     */
     public boolean usernameExist(String username) throws SQLException {
 
         if (username == null || username.trim().isEmpty()) {
@@ -119,6 +99,10 @@ public class UsersDAO {
 
     }
 
+    /**
+     * takes in a userId and checks if it exists in the database
+     * method @returns booelean
+     */
     public boolean userIDExists(int id) throws SQLException {
 
         // validation
@@ -146,7 +130,9 @@ public class UsersDAO {
 
     }
 
-    // List all users
+    /**
+     * takes in no parameters and returns a list of all Users in the database
+     */
     public List<User> getAllUsers() throws SQLException {
         List<User> users = new ArrayList<>();
         String sql = "SELECT * FROM users ORDER BY user_id";
@@ -168,11 +154,18 @@ public class UsersDAO {
         return users;
     }
 
-    // number of total users
+    
+    /**
+     * takes in no parameters and returns the total number of users in the database
+     */
     public int totalUserNum() throws SQLException {
          return getAllUsers().size();
     }
 
+
+    /**
+     * takes in a userId and returns the username associated with that id
+     */
     public String getUsernameById(int userId) throws SQLException {
         String sql = "SELECT user_id, username, password FROM users WHERE user_id = ?";
         try (Connection conn = db.getConnection();
@@ -192,7 +185,9 @@ public class UsersDAO {
 
     
 
-    // User authentication
+    /**
+     * takes in a username and password and returns the User object if found
+     */
     public User getUserAuth(String username, String password) throws SQLException {
         
         String sql = "SELECT user_id, username, password, is_admin FROM users where username = ? AND password = ?";
@@ -221,7 +216,9 @@ public class UsersDAO {
         }
     }
 
-    // make a user admin
+    /**
+     * takes in a userId and promotes that user to admin
+     */
     public void promote(int userId) throws SQLException {
 
         String sql = "UPDATE users SET is_admin = true WHERE user_id = ?";
@@ -237,7 +234,10 @@ public class UsersDAO {
 
 
 
-    // is already admin
+    /**
+     * takes in a userId and checks if the user is an admin
+     * method @returns boolean
+     */
     public boolean isAlreadyAdmin(int userId) throws SQLException {
     String sql = "SELECT is_admin FROM users WHERE user_id = ?";
     try (Connection conn = db.getConnection();

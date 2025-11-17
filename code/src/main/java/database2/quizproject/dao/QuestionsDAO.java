@@ -20,7 +20,11 @@ public class QuestionsDAO {
         this.db = db;
     }
 
-    // Create question
+    
+    /**
+     * takes in a Questions object and adds it to the database
+     * method @returns void
+     */
     public void addQuestion(Questions question) throws SQLException {
 
         // validation, should probably add more later
@@ -47,7 +51,10 @@ public class QuestionsDAO {
     }
 
 
-    // List all questions by a specific user
+    /**
+     * takes in a userId and returns a list of Questions created by that user
+     * method @returns list of Questions by specific user
+     */
     public List<Questions> getQuestionsByUser(int userId) throws SQLException {
 
         List<Questions> question = new ArrayList<>();
@@ -73,7 +80,10 @@ public class QuestionsDAO {
     }
 
 
-    // addQuestionToQuiz
+    /**
+     * takes in a quizId and questionId and adds the question to the quiz
+     * method @returns boolean
+     */
     public boolean addQuestionToQuiz(int quizId, int questionId) throws SQLException {
 
         // Check if already exists
@@ -103,7 +113,10 @@ public class QuestionsDAO {
     }
 
 
-    // removeQuestionFromQuiz
+    /**
+     * takes in a quizId and questionId and removes the question from the quiz
+     * method @returns void
+     */
     public void removeQuestionFromQuiz(int quizId, int questionId) throws SQLException {
         String sql = "DELETE FROM quiz_questions WHERE quiz_id = ? AND question_id = ?";
         try (Connection conn = db.getConnection();
@@ -115,7 +128,10 @@ public class QuestionsDAO {
     }
 
 
-    // Create option
+    /**
+     * takes in an Options object and adds it to the database
+     * method @returns void
+     */
     public void addOption(Options option) throws SQLException {
 
         // validation, should probably add more later
