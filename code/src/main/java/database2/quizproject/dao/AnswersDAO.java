@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import database2.quizproject.classes.Answers;
+import database2.quizproject.classes.Options;
 import database2.quizproject.util.DbConnection;
 
 public class AnswersDAO {
@@ -43,7 +44,7 @@ public class AnswersDAO {
         }
     }
 
-    // add answer
+    // add short answer
     public void addShortAnswer(Answers answer) throws SQLException {
 
         // validation
@@ -67,71 +68,66 @@ public class AnswersDAO {
         }
     }
 
-    // Delete answer
-        // should probably add question removal too, if i remove an answer
-    public void deleteAnswer(int answerId) throws SQLException {
 
-        // validation
-        if (answerId <= 0) {
-            throw new IllegalArgumentException("Invalid answer id. Must be 1 and up.");
-        }
+    public boolean isShortCorrect(int questionId, String attempt) throws SQLException {
 
-        // query
-        String sql = "DELETE FROM answers WHERE answer_id = ?";
+        String sql = "SELECT 1 FROM answers WHERE question_id = ? AND answer_text ILIKE ?";
         try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, answerId);
-            ps.executeUpdate();
-        }
-    }
-
-    // getanswer by id
-    public Answers getAnswerById(int answerId) throws SQLException {
-
-        // validation
-        if (answerId <= 0) {
-            throw new IllegalArgumentException("AnswerID invalid!");
-        }
-
-        // query
-        String sql = "SELECT * FROM answers WHERE answer_id = ?";
-
-        try (
-            Connection conn = db.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, questionId);
+            ps.setString(2, attempt);
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()) {
+                return true;
 
-                ps.setInt(1, answerId);
-                ResultSet rs = ps.executeQuery();
-
-                // Huge bug i couldnt fix in time! i cant use my constructor? so im temporarily using the empty one
-                if (rs.next()) {
-                    return new Answers(
-                    );
-                }
-
-               
+            } else {
+                return false;
             }
+        }
 
-        return null;
     }
 
-    // List all answers
-    public List<Answers> getAllAnswers() throws SQLException {
-        List<Answers> answers = new ArrayList<>();
-        String sql = "SELECT * FROM answers ORDER BY answer_id";
-        try (
-            Connection conn = db.getConnection();
+    public boolean isMultipleCorrect(int questionId, int attempt) throws SQLException {
+    String sql = "SELECT 1 FROM options WHERE question_id = ? AND option_id = ? AND is_correct = TRUE";
+    
+    try (Connection conn = db.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, questionId);
+        ps.setInt(2, attempt);
+
+        ResultSet rs = ps.executeQuery();
+        if (rs.next()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+
+
+
+    public List<Options> getOptionsByQuestion(int questionId) throws SQLException {
+    List<Options> options = new ArrayList<>();
+    String sql = "SELECT option_id, question_id, option_text, is_correct FROM options WHERE question_id = ?";
+
+        try (Connection conn = db.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    // same issue here for the constrcutor so im keeping it blank
+            ) {
 
-                    // answers.add(new Answer(
-                   // ));
-                }
+            ps.setInt(1, questionId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                options.add(new Options(
+                    rs.getInt("option_id"),
+                    rs.getInt("question_id"),
+                    rs.getString("option_text"),
+                    rs.getBoolean("is_correct")
+                ));
             }
+        }
 
-        return answers;
+        return options;
     }
     
 }

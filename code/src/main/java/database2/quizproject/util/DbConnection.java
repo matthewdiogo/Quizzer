@@ -44,8 +44,5 @@ public class DbConnection {
   public Connection getConnection() throws SQLException { // changed to public from protected
     return ds.getConnection();
   }
-
-
-
-
+  
 }

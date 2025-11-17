@@ -24,8 +24,8 @@ public class QuizManager {
         while (manageQuizMenu) {
 
             // users menu
-            System.out.println("Manage Quizzes and Questions:");
-            int choice = InputHandling.intRange(reader, "\n1. List all my quizzes\n2. Create a Question\n3. Create a Quiz\n4. Delete a Quiz\n5. Go back", 1, 5);
+            System.out.println(ColorCodes.colorString("Quiz settings:", ColorCodes.BLUE));
+            int choice = InputHandling.intRange(reader, "\n1. 📋 List all my quizzes\n2. ➕ Create a Quiz\n3. 🗑️  Delete a Quiz\n4. ⬅️  Go back", 1, 4);
             
             // List all my quizzes
             if (choice == 1) {
@@ -33,32 +33,32 @@ public class QuizManager {
                 List<Quizzes> list = dao.getAllQuizzess();
                 if (list.size() == 0) {
                     ColorCodes.clearScreen();
-                    System.out.println("You have no quizzes.");
+                    System.out.println(ColorCodes.colorString("You have no quizzes.", ColorCodes.RED));
                 } else {
+                    ColorCodes.clearScreen();
+                    System.out.println("Here are all your quizzes:");
                     for (Quizzes q : list) {
                         System.out.println("ID: " + q.getQuizId() + ": Title: " + q.getTitle() + ", creatorID: " + q.getCreatedBy());
                     }
-                }    
-
-            // Create a question
-            } else if (choice == 2) {
-                QuestionCreator.create(reader,userAuth);
-            }
-
+                    System.out.println("");
+                }
             // Create a quiz
-            else if (choice == 3) {
+            } else if (choice == 2) {
                 ColorCodes.clearScreen();
                 String title = InputHandling.stringVerify(reader, "Enter the quiz name: ");
                 Quizzes newQuiz = new Quizzes(title, userAuth.getUserId());
                 dao.addQuiz(newQuiz);
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("You have succesfully created quiz with id: "+newQuiz.getQuizId(), ColorCodes.GREEN));
+                System.out.println("");
             }
                
             // Delete a quiz
-            else if (choice == 4) {
+            else if (choice == 3) {
                 ColorCodes.clearScreen();
                 // go back if only user in db
                 if (dao.getQuizzesByUser(userAuth.getUserId()).size() == 0) {
-                    System.out.println("You have no quizzes to delete, sorry.");
+                    System.out.println(ColorCodes.colorString("You have no quizzes to delete, sorry.", ColorCodes.RED));
                 } else {
                     // else ask
                     int delete = InputHandling.intVerify(reader, "Enter the quizID you want to delete: ");
@@ -66,14 +66,16 @@ public class QuizManager {
                     // quiz doesnt exist
                     if (!dao.quizIDExists(delete)) {
                         ColorCodes.clearScreen();
-                        System.out.println("ERROR: Quiz id doesnt not exist.");
+                        System.out.println(ColorCodes.colorString("ERROR: Quiz id doesnt not exist.", ColorCodes.GREEN));
                         
                     } else {
                         if(dao.deleteQuiz(delete, userAuth.getUserId())) {
-                             ColorCodes.clearScreen();
-                            System.out.println("You have succesfully deleted quiz with id: "+delete);
+                            ColorCodes.clearScreen();
+                            System.out.println(ColorCodes.colorString("You have succesfully deleted quiz with id: "+delete, ColorCodes.GREEN));
+                            System.out.println("");
                         } else {
-                             System.out.println("Something went wrong, make sure you input one of your quiz ids and try again");
+                            ColorCodes.clearScreen();
+                            System.out.println(ColorCodes.colorString("Something went wrong, make sure you input one of your quiz ids and try again", ColorCodes.GREEN));
                         }
                        
                     }
@@ -81,12 +83,16 @@ public class QuizManager {
             }
 
             // Go back to previous menu
-            else if (choice == 5) {
+            else if (choice == 4) {
                 ColorCodes.clearScreen();
-                System.out.println("Leaving menu...");
                 break;
             }
+
+
         }
+
+
+
 
 
     }

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import database2.quizproject.classes.Options;
 import database2.quizproject.classes.Questions;
 import database2.quizproject.util.DbConnection;
 
@@ -45,62 +46,19 @@ public class QuestionsDAO {
     
     }
 
-    // Delete question
-    public void deleteQuestion(int questionId) throws SQLException {
 
-        // validation
-        if (questionId <= 0) {
-            throw new IllegalArgumentException("Invalid question id. Must be 1 and up");
-        }
+    // List all questions by a specific user
+    public List<Questions> getQuestionsByUser(int userId) throws SQLException {
 
-        // query
-        String sql = "DELETE FROM questions WHERE question_id = ?";
-        try (Connection conn = db.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, questionId);
-            ps.executeUpdate();
-        }
-    }
-
-
-    // Find question_text
-    public List<Questions> findQuestion(String find) throws SQLException {
-
-        if (find == null || find.trim().isEmpty()) {
-            throw new IllegalArgumentException("Search cant be empty!");
-        }
-
-        List<Questions> results = new ArrayList<>();
-        String sql = "SELECT * FROM questions WHERE question_text ILIKE ?";
+        List<Questions> question = new ArrayList<>();
+        String sql = "SELECT * FROM questions WHERE created_by = ? ORDER BY question_id";
 
         try (
             Connection conn = db.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, "%" + find + "%");
+
+                ps.setInt(1, userId);
                 ResultSet rs = ps.executeQuery();
-                while (rs.next()) {
-                    results.add(new Questions(
-                        rs.getInt("question_id"),
-                        rs.getString("question_text"),
-                        rs.getString("question_type"),
-                        rs.getInt("created_by")
-                    ));
-                }
-            }
-
-        return results;
-    }
-
-    // List all questions
-    public List<Questions> getAllQuestions() throws SQLException {
-
-        List<Questions> question = new ArrayList<>();
-        String sql = "SELECT * FROM questions ORDER BY question_id";
-
-        try (
-            Connection conn = db.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     question.add(new Questions(
                         rs.getInt("question_id"),
@@ -113,5 +71,69 @@ public class QuestionsDAO {
 
         return question;
     }
+
+
+    // addQuestionToQuiz
+    public boolean addQuestionToQuiz(int quizId, int questionId) throws SQLException {
+
+        // Check if already exists
+        String check = "SELECT 1 FROM quiz_questions WHERE quiz_id = ? AND question_id = ?";
+        String insert = "INSERT INTO quiz_questions (quiz_id, question_id) VALUES (?, ?)";
+        try (Connection conn = db.getConnection();
+            PreparedStatement checkPS = conn.prepareStatement(check);
+            PreparedStatement insertPS = conn.prepareStatement(insert)) {
+
+                // execute check
+                checkPS.setInt(1, quizId);
+                checkPS.setInt(2, questionId);
+                ResultSet rs = checkPS.executeQuery();
+
+                if (rs.next()) {
+                    // if rs return result
+                    return true;
+                } else {
+                    insertPS.setInt(1, quizId);
+                    insertPS.setInt(2, questionId);
+                    insertPS.executeUpdate();
+                    return false;
+                }
+            
+        }
+
+    }
+
+
+    // removeQuestionFromQuiz
+    public void removeQuestionFromQuiz(int quizId, int questionId) throws SQLException {
+        String sql = "DELETE FROM quiz_questions WHERE quiz_id = ? AND question_id = ?";
+        try (Connection conn = db.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, quizId);
+            ps.setInt(2, questionId);
+            ps.executeUpdate();
+        }
+    }
+
+
+    // Create option
+    public void addOption(Options option) throws SQLException {
+
+        // validation, should probably add more later
+        if (option == null) {
+            throw new IllegalArgumentException("option cant be null.");
+        }
+
+        // query
+        String sql = "INSERT INTO options (question_id, option_text, is_correct) VALUES (?, ?, ?)";
+        try (Connection conn = db.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, option.getQuestionId());
+                ps.setString(2, option.getOptionText());
+                ps.setBoolean(3, option.getCorrect());
+                ps.executeUpdate();
+        }
+    }
+
+
     
 }

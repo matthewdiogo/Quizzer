@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import database2.quizproject.classes.Questions;
 import database2.quizproject.classes.Quizzes;
 import database2.quizproject.util.DbConnection;
 
@@ -142,5 +143,52 @@ public class QuizzesDAO {
 
         return quizlist;
     }
+
+
+    public boolean quizHasQuestions(int quizId) throws SQLException {
+        
+        String sql = "SELECT COUNT(*) FROM quiz_questions WHERE quiz_id = ?";
+        try (Connection conn = db.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, quizId);
+            ResultSet rs = ps.executeQuery();
+            rs.next();
+            return rs.getInt(1) > 0;
+        }
+    }
+
+    public List<Questions> getQuestionsInQuiz(int quizId) throws SQLException {
+
+    String sql = """
+
+                SELECT q.question_id, q.question_text, q.question_type, q.created_by
+                FROM questions q
+                JOIN quiz_questions qq ON q.question_id = qq.question_id
+                WHERE qq.quiz_id = ?
+                                    
+                """;
+                
+    List<Questions> list = new ArrayList<>();
+    try (Connection conn = db.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+        ps.setInt(1, quizId);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            list.add(new Questions(
+                rs.getInt("question_id"),
+                rs.getString("question_text"),
+                rs.getString("question_type"),
+                rs.getInt("created_by")
+            ));
+        }
+    }
+    return list;
+}
     
 }
+
+
+

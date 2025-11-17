@@ -47,9 +47,20 @@ public class ColorCodes {
 	/**
 	 Quick modification by @author Matthew Maldari
 	 made a quick method to call clear screen easier
-	 using: ColorCodes.clearScreen();
+	 along with a persistent game banner
 	 */
 	public static void clearScreen() {
 		System.out.println(ColorCodes.CLEAR_SCREEN);
+		GameBanner.gameBanner();
 	}
+
+	/**
+	 Quick modification by @author Matthew Maldari
+	 made a quick method to color a string easier
+	 by prepending the strings together
+	 */
+	public static String colorString(String text, String color) {
+    	return color + text + COLOR_RESET;
+	}
+
 }

@@ -1,0 +1,177 @@
+package database2.quizproject.menus;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import database2.quizproject.classes.Questions;
+import database2.quizproject.classes.Quizzes;
+import database2.quizproject.classes.User;
+import database2.quizproject.dao.QuestionsDAO;
+import database2.quizproject.dao.QuizzesDAO;
+import database2.quizproject.util.ColorCodes;
+import database2.quizproject.util.DbConnection;
+import database2.quizproject.util.InputHandling;
+
+/**
+ * Helper class for QuestionCreator
+ * this class only has 2 long methods (add/remove a question from a quiz)
+ * its long because I go in depth to make sure any exceptions can be addressed
+ * @author: Matthew Maldari
+ */
+
+public class QuestionManager {
+
+    public static void addQuestionToQuiz(Scanner reader, User userAuth) throws SQLException {
+
+        // setup
+        DbConnection db = new DbConnection();
+        QuestionsDAO qDao = new QuestionsDAO(db);
+        QuizzesDAO quizDao = new QuizzesDAO(db);
+
+        // setup user's questions & quiz lists
+        List<Questions> questionsList = qDao.getQuestionsByUser(userAuth.getUserId());
+        List<Quizzes> quizList = quizDao.getQuizzesByUser(userAuth.getUserId());
+
+        // setup user's question ids available to them
+        List<Integer> questionIds = new ArrayList<>();
+        for (Questions q : questionsList) {
+            questionIds.add(q.getQuestionId());
+        }
+
+        // setup user's quizzes available to them
+        List<Integer> quizIds = new ArrayList<>();
+        for (Quizzes q : quizList) {
+            quizIds.add(q.getQuizId());
+        }
+
+        // make sure the user has at least 1 quiz and 1 question
+        if (questionsList.size() == 0 ) {
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("You have no questions to add!", ColorCodes.RED));
+        } else if (quizList.size() == 0){
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("You have no quizzes!", ColorCodes.RED));
+        // if then, ask them to add quiestions to quizzes    
+        } else {
+
+            // print questions
+            ColorCodes.clearScreen();
+            String listofQuestions = "These are your questions: \n";
+            for (int i = 0; i < questionsList.size(); i++) {
+                Questions q = questionsList.get(i);
+                listofQuestions += (i + 1) + ") " + q.getQuestionText() + " (ID: " + q.getQuestionId() + ")\n";
+            }
+            // get user input
+            int questionNumber = InputHandling.intRange(reader, listofQuestions, 1, questionsList.size());
+
+            // get the actual object instead of the numbered list input
+            Questions chosenQuestion = questionsList.get(questionNumber - 1);
+            int questionId = chosenQuestion.getQuestionId();
+
+
+            // print quizzes
+            ColorCodes.clearScreen();
+            String listofQuizzes = "These are your quizzes: \n";
+            for (int i = 0; i < quizList.size(); i++) {
+                Quizzes q = quizList.get(i);
+                listofQuizzes += (i + 1) + ") " + q.getTitle() + " (ID: " + q.getQuizId() + ")\n";
+            }
+            // get user input
+            int quizNumber = InputHandling.intRange(reader, listofQuizzes, 1, quizList.size());
+
+            // get the actual object instead of the numbered list input
+            Quizzes chosenQuiz = quizList.get(quizNumber - 1);
+            int quizId = chosenQuiz.getQuizId();
+
+            // add question to a quiz
+            if(qDao.addQuestionToQuiz(quizId, questionId)) {
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("This question is already in the quiz.", ColorCodes.YELLOW));
+            } else {
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Added question to quiz!", ColorCodes.GREEN));
+
+            }
+
+           
+        }
+    }
+
+    // method to remove question from a quiz
+    public static void removeQuestionFromQuiz(Scanner reader, User userAuth) throws SQLException {
+
+        // setup
+        DbConnection db = new DbConnection();
+        QuestionsDAO qDao = new QuestionsDAO(db);
+        QuizzesDAO quizDao = new QuizzesDAO(db);
+
+        // setup user's questions & quiz lists
+        List<Questions> questionsList = qDao.getQuestionsByUser(userAuth.getUserId());
+        List<Quizzes> quizList = quizDao.getQuizzesByUser(userAuth.getUserId());
+
+       // get only quizzes with at least one question
+        List<Quizzes> nonEmpty = new ArrayList<>();
+        for (Quizzes q : quizList) {
+            if (quizDao.quizHasQuestions(q.getQuizId())) {
+                nonEmpty.add(q);
+            }
+        }
+
+        // make sure the user has at least 1 quiz and 1 question
+        if (questionsList.size() == 0 ) {
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("You have no questions to remove!", ColorCodes.RED));
+        // no quizzes    
+        } else if (quizList.size() == 0){
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("You have no quizzes!", ColorCodes.RED));
+        // if then, ask them to add quiestions to quizzes    
+        } else if (nonEmpty.size() == 0) {
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("You haven't added any questions to any quiz yet!", ColorCodes.RED));
+        } else {
+
+            // print non-empty quizzes
+            ColorCodes.clearScreen();
+            String listofQuizzes = "These are your quizzes: \n";
+            for (int i = 0; i < nonEmpty.size(); i++) {
+                Quizzes q = nonEmpty.get(i);
+                listofQuizzes += (i + 1) + ") " + q.getTitle() + " (ID: " + q.getQuizId() + ")\n";
+            }
+            // get user input
+            int quizNumber = InputHandling.intRange(reader, listofQuizzes, 1, nonEmpty.size());
+
+            // get the actual object instead of the numbered list input
+            Quizzes chosenQuiz = nonEmpty.get(quizNumber - 1);
+            int quizId = chosenQuiz.getQuizId();
+
+            List<Questions> quizQuestions = quizDao.getQuestionsInQuiz(quizId);
+
+            // print questions inside of selected quiz
+            ColorCodes.clearScreen();
+            String listofQuestions = "These are your questions in this quiz: \n";
+            for (int i = 0; i < quizQuestions.size(); i++) {
+                Questions q = quizQuestions.get(i);
+                listofQuestions += (i + 1) + ") " + q.getQuestionText() + " (ID: " + q.getQuestionId() + ")\n";
+            }
+            // get user input
+            int questionNumber = InputHandling.intRange(reader, listofQuestions, 1, quizQuestions.size());
+
+            // get the actual object instead of the numbered list input
+            Questions chosenQuestion = quizQuestions.get(questionNumber - 1);
+            int questionId = chosenQuestion.getQuestionId();
+
+            // add question to a quiz
+            qDao.removeQuestionFromQuiz(quizId, questionId);
+            ColorCodes.clearScreen();
+            System.out.println(ColorCodes.colorString("Removed question from quiz!", ColorCodes.RED));
+
+           
+        }
+
+
+    }
+    
+}

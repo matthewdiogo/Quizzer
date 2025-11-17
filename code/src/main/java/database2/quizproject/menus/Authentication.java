@@ -8,33 +8,39 @@ import database2.quizproject.dao.UsersDAO;
 import database2.quizproject.util.ColorCodes;
 import database2.quizproject.util.InputHandling;
 
+/**
+ * Helper class for app to manage sign up and log in menus
+ * @author: Matthew Maldari
+ */
+
 public class Authentication {
 
     // Sign Up
     public static void signUp(Scanner reader, UsersDAO dao) throws SQLException {
 
-        ColorCodes.clearScreen();
-
         // ask user
-        String username = InputHandling.stringVerify(reader, "Enter a username:");
         ColorCodes.clearScreen();
+        String username = InputHandling.stringVerify(reader, "Enter a username:");
+        
 
         // checkUsername not in use
         while (dao.usernameExist(username)) {
-            username = InputHandling.stringVerify(reader, "Username already in use! Try another: ");
             ColorCodes.clearScreen();
+            String message = ColorCodes.colorString("Username already in use! Try another: ", ColorCodes.RED);
+            username = InputHandling.stringVerify(reader, message);
         }
 
         // passwords, and check match
+        ColorCodes.clearScreen();
         String passFirst = InputHandling.stringVerify(reader, "Enter a password:");
         ColorCodes.clearScreen();
         String passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
-        ColorCodes.clearScreen();
         while (!(passFirst.equals(passConfirm))) {
-            passFirst = InputHandling.stringVerify(reader, "Passwords don't match, enter a new password:");
+            ColorCodes.clearScreen();
+            String message = ColorCodes.colorString("Passwords don't match, enter a new password: ", ColorCodes.RED);
+            passFirst = InputHandling.stringVerify(reader, message);
             ColorCodes.clearScreen();
             passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
-            ColorCodes.clearScreen();
         }
 
         // create a user obj with gatherede info
@@ -42,12 +48,15 @@ public class Authentication {
 
         try {
             dao.addUser(newUser);
-            System.out.println("User added successfully! ID: " + newUser.getUserId());
+            ColorCodes.clearScreen();
+            String success = "User added successfully! ID: " + newUser.getUserId();
+            System.out.println(ColorCodes.colorString(success, ColorCodes.GREEN));
 
             // if its the first user in the db, set admin to true!
             if (newUser.getUserId() == 1) {
                 dao.promote(newUser.getUserId());
-                System.out.println("Welcome first user! Your admin!");
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Welcome first user! Your admin!", ColorCodes.GREEN));
             }
 
         } catch (SQLException e) {
@@ -59,35 +68,32 @@ public class Authentication {
     // Log In
     public static void logIn(Scanner reader, UsersDAO dao) {
 
-        ColorCodes.clearScreen();
-		
-
         // enter username
-        System.out.println("Enter your username:");
-        String username = reader.nextLine().trim();
         ColorCodes.clearScreen();
+        String username = InputHandling.stringVerify(reader, "Enter your username:");
 
-        // enter & mask password
-        System.out.println("Enter your password:");
-        char pw[] = System.console().readPassword();
-        String pass = new String(pw).trim();
+        // enter password
         ColorCodes.clearScreen();
+        String pass = InputHandling.readPassword(reader, "Enter your password:");
 
         try {
             User userAuth = dao.getUserAuth(username, pass);
             if (userAuth == null) {
                 // incorrect login
-                System.out.println("Error! Username or Password invalid!");
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Error! Username or Password invalid!", ColorCodes.RED));
             } else {
                 // Correct login!
-                System.out.println("Login succesful! Welcome back, "+userAuth.getUsername()+".");
+                ColorCodes.clearScreen();
+                String usernameString = ColorCodes.colorString(userAuth.getUsername(), ColorCodes.BLUE);
+                System.out.println("Welcome back: "+usernameString+"\n");
 
                 // send player to checkAdmin Menu
-                AdminMenu.checkAdmin(reader, userAuth);
+                Admin.check(reader, userAuth);
             }
 
         } catch (SQLException e) {
-                System.out.println("Error during login: " + e.getMessage());
+                System.out.println("Error: " + e.getMessage());
         }
 
     }

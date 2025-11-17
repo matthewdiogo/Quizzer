@@ -9,12 +9,19 @@ public class Scores {
     private int userId;
     private int quizId;
     private int points;
-    private int time_taken;
+    private double time_taken;
 
     // constrcutors
     public Scores() {}
-    public Scores(int scoreId, int userId, int quizId, int points, int time_taken) {
+    public Scores(int scoreId, int userId, int quizId, int points, double time_taken) {
         this.scoreId = scoreId;
+        this.userId = userId;
+        this.quizId = quizId;
+        this.points = points;
+        this.time_taken = time_taken;
+    }
+    // log a score
+    public Scores(int userId, int quizId, int points, double time_taken) {
         this.userId = userId;
         this.quizId = quizId;
         this.points = points;
@@ -56,10 +63,10 @@ public class Scores {
     }
 
     // time_taken
-    public int getTime() {
+    public double getTime() {
         return time_taken;
     }
-    public void setTime(int time_taken) {
+    public void setTime(double time_taken) {
         this.time_taken = time_taken;
     }
 

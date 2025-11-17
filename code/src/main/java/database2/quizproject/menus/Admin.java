@@ -7,33 +7,39 @@ import database2.quizproject.classes.User;
 import database2.quizproject.util.ColorCodes;
 import database2.quizproject.util.InputHandling;
 
-public class AdminMenu {
+/**
+ * Helper class to manage admin menu
+ * @author: Matthew Maldari
+ */
 
-    // will send user to the correct menu select either admin options
-    public static void checkAdmin(Scanner reader, User userAuth) throws SQLException {
+public class Admin {
+
+    // method will send user to the correct menu select either admin or player
+    public static void check(Scanner reader, User userAuth) throws SQLException {
         
         if (userAuth.isAdmin() == true) {
-               adminSelect(reader, userAuth);
+               adminSelect(reader, userAuth); // go to admin menu
 
         } else {
-            // playerMenu(reader, userAuth); // get to player game
+            Player.playerMenu(reader, userAuth); // get to player game
         }
     }
 
+    // admin select (go to player or admin menu)
     public static void adminSelect(Scanner reader, User userAuth) throws SQLException {
 
-        reader = new Scanner(System.in);
-
-
+        // loop
         boolean adminSelect = true;
         while (adminSelect) {
 
-            // Main Menu (SignUp/Login) 
-            int choice = InputHandling.intRange(reader, "\n1. Player Menu\n2. Admin Menu\n3. Log out", 1, 3);
+            // Main Menu (SignUp/Login)
+            System.out.println(ColorCodes.colorString("Admin Select:", ColorCodes.BLUE));
+            int choice = InputHandling.intRange(reader, "\n1. 🕹️  Player Menu\n2. 📋 Admin Menu\n3. ↩️  Log out", 1, 3);
 
             // Go to player game
             if (choice == 1) {
-                // goes to player game, not yet implemented
+                ColorCodes.clearScreen();
+                Player.playerMenu(reader, userAuth); // get to player game
             // Go to admin menu
             } else if (choice == 2) {
                 ColorCodes.clearScreen();
@@ -42,22 +48,21 @@ public class AdminMenu {
             // Exit
             else if (choice == 3) {
                 ColorCodes.clearScreen();
-                System.out.println("Logging out...");
-                break;
+                System.out.println(ColorCodes.colorString("You have logged out.", ColorCodes.YELLOW));
+                adminSelect = false;
             }
         }
     }
 
+    // admin Menu
     public static void adminMenu(Scanner reader, User userAuth) throws SQLException {
-
-        reader = new Scanner(System.in);
 
         boolean adminMenu = true;
         while (adminMenu) {
 
             // Welcome to admin menu
-            System.out.println("Admin Menu:");
-            int choice = InputHandling.intRange(reader, "\n1. Manage Users\n2. Manage Quizzes\n3. Go back", 1, 3);
+            System.out.println(ColorCodes.colorString("Admin Menu:", ColorCodes.BLUE));
+            int choice = InputHandling.intRange(reader, "\n1. 👥 Manage Users\n2. 📚 Manage Quizzes\n3. ❓ Manage Questions\n4. ⬅️  Go back", 1, 4);
             
             // Manage users
             if (choice == 1) {
@@ -73,7 +78,12 @@ public class AdminMenu {
             // Go back
             else if (choice == 3) {
                 ColorCodes.clearScreen();
-                System.out.println("Leaving admin menu...");
+                QuestionCreator.menu(reader, userAuth);
+            }
+
+            // Go back
+            else if (choice == 4) {
+                ColorCodes.clearScreen();
                 adminMenu = false;
             }
         }

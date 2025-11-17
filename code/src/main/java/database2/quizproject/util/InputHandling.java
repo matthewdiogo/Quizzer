@@ -4,15 +4,13 @@ import java.util.Scanner;
 
 /**
  * Helper class to ask user messages, handle user inputs
- * text/bg on gitbash console
- * Sources for color codes: https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit
- * 
  * @author: Matthew Maldari
  */
 
-
 public class InputHandling {
 
+
+    // veryfy string input
     public static String stringVerify(Scanner reader, String message) {
         
         String input = "";
@@ -30,12 +28,38 @@ public class InputHandling {
                 return input.toLowerCase(); // handle lowercase here
 			} else {
                 ColorCodes.clearScreen();
-				System.out.println("Input can't be empty!");
+                System.out.println(ColorCodes.colorString("Input can't be empty!", ColorCodes.RED));
 			}
 			
         }
     }
 
+    // mask password in transit
+    public static String readPassword(Scanner reader, String message) {
+
+        String input = "";
+
+        while(true) {
+
+            // prints message
+            System.out.println(message);
+
+            // asks user
+            char pw[] = System.console().readPassword();
+            input = new String(pw).trim();
+        
+            // verify string
+			if (!input.isEmpty()){
+                return input.toLowerCase(); // handle lowercase here
+			} else {
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Input can't be empty!", ColorCodes.RED));
+			}
+			
+        }
+    }
+
+    // intRange - makes sure input is in range
     public static int intRange(Scanner reader, String options, int min, int max) {
         
         int choice = 0;
@@ -55,14 +79,14 @@ public class InputHandling {
 				} else {
                     // int not in range
                     ColorCodes.clearScreen();
-					System.out.println("Input must be between: "+min+" and "+max+".");
+                    System.out.println(ColorCodes.colorString("Input must be between: "+min+" and "+max+".", ColorCodes.RED));
 				}
 			} catch (InputMismatchException e) { // this is to avoid the user typing anything but a number
 					// imported java.util.InputMismatchException above
 					// this makes sure the program doesnt crash when typing other caracters
 					// will check-in if were allowed to use, its a very small thing
-                ColorCodes.clearScreen();     
-				System.out.println("Invalid input. Please enter a number between: "+min+" and "+max+".");
+                ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Invalid input. Please enter a number between: "+min+" and "+max+".", ColorCodes.RED));
 				reader.nextLine(); // clear input
             }
 
@@ -85,7 +109,8 @@ public class InputHandling {
                
                 if (choice <= 0){
                     ColorCodes.clearScreen();
-					System.out.println("Can't be zero or negative number.");
+                    System.out.println(ColorCodes.colorString("Can't be zero or negative number.", ColorCodes.RED));
+                    
 				} else {
                      return choice;
                     
@@ -96,7 +121,7 @@ public class InputHandling {
 					// this makes sure the program doesnt crash when typing other caracters
 					// will check-in if were allowed to use, its a very small thing 
                 ColorCodes.clearScreen();    
-				System.out.println("Invalid input. Please enter a number.");
+                System.out.println(ColorCodes.colorString("Invalid input. Please enter a number.", ColorCodes.RED));
 				reader.nextLine(); // clear input
             }
 

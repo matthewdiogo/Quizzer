@@ -64,33 +64,33 @@ public class UsersDAO {
         }
     }
 
-    // Find user
-    public List<User> findUser(String find) throws SQLException {
+    // // Find user
+    // public List<User> findUser(String find) throws SQLException {
 
-        if (find == null || find.trim().isEmpty()) {
-            throw new IllegalArgumentException("Search cant be empty!");
-        }
+    //     if (find == null || find.trim().isEmpty()) {
+    //         throw new IllegalArgumentException("Search cant be empty!");
+    //     }
 
-        List<User> results = new ArrayList<>();
-        String sql = "SELECT * FROM users WHERE username ILIKE ?";
+    //     List<User> results = new ArrayList<>();
+    //     String sql = "SELECT * FROM users WHERE username ILIKE ?";
 
-        try (
-            Connection conn = db.getConnection();
-            PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, "%" + find + "%");
-                ResultSet rs = ps.executeQuery();
-                while (rs.next()) {
-                    results.add(new User(
-                        //rs.getInt("user_id"),
-                        rs.getString("username"),
-                        rs.getString("password"),
-                        rs.getBoolean("is_admin")
-                    ));
-                }
-            }
+    //     try (
+    //         Connection conn = db.getConnection();
+    //         PreparedStatement ps = conn.prepareStatement(sql)) {
+    //             ps.setString(1, "%" + find + "%");
+    //             ResultSet rs = ps.executeQuery();
+    //             while (rs.next()) {
+    //                 results.add(new User(
+    //                     //rs.getInt("user_id"),
+    //                     rs.getString("username"),
+    //                     rs.getString("password"),
+    //                     rs.getBoolean("is_admin")
+    //                 ));
+    //             }
+    //         }
 
-        return results;
-    }
+    //     return results;
+    // }
 
     // username exists
     public boolean usernameExist(String username) throws SQLException {
@@ -173,6 +173,25 @@ public class UsersDAO {
          return getAllUsers().size();
     }
 
+    public String getUsernameById(int userId) throws SQLException {
+        String sql = "SELECT user_id, username, password FROM users WHERE user_id = ?";
+        try (Connection conn = db.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+           
+            if (rs.next()) {
+                return rs.getString("username");
+            } else {
+                return null; // or throw an exception if preferred
+            }
+            
+        }
+    }
+
+    
+
     // User authentication
     public User getUserAuth(String username, String password) throws SQLException {
         
@@ -214,6 +233,28 @@ public class UsersDAO {
             ps.setInt(1, userId);
             ps.executeUpdate();
         }
+    }
+
+
+
+    // is already admin
+    public boolean isAlreadyAdmin(int userId) throws SQLException {
+    String sql = "SELECT is_admin FROM users WHERE user_id = ?";
+    try (Connection conn = db.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
+        ps.setInt(1, userId);
+        ResultSet rs = ps.executeQuery();
+
+        // check
+        if (rs.next()) {
+            return rs.getBoolean("is_admin"); 
+        } else {
+            return false; 
+        }
+        
+    }
+
+
     }
 
 

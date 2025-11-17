@@ -28,7 +28,6 @@ public class Answers {
         this.answer_text = answer_text;
     }
 
-
     // Getters and Setters methods for all fields
 
     // answerId
@@ -69,10 +68,5 @@ public class Answers {
         String s = "User{ AnswerId: "+answerId+", QuestionID: "+questionId+ ", OptionID: "+optionId+ ", Answer text: "+answer_text+"}";
         return s;
     }
-
-
-
-
-
     
 }
