@@ -32,12 +32,27 @@ public class UsersDAO {
         }
 
         // query
-        String sql = "INSERT INTO users (username, password, is_admin) VALUES (?, ?, ?)";
+        // added hash in creation
+        // added salt
+
+        String sql = """
+                
+        INSERT INTO users (
+        username,
+        password,
+        salt,
+        is_admin
+        )
+        VALUES (?,ENCODE(SHA256(?::bytea), 'hex'), ?, ?)
+                
+        """;
+
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, user.getUsername());
                 ps.setString(2, user.getPassword());
-                ps.setBoolean(3, user.isAdmin());
+                ps.setBoolean(4, user.isAdmin());
+                ps.setObject(3, user.getSalt()); // made object for uuid
                 ps.executeUpdate();
 
                 // for generated keys
@@ -146,7 +161,8 @@ public class UsersDAO {
                         rs.getInt("user_id"),
                         rs.getString("username"),
                         rs.getString("password"),
-                        rs.getBoolean("is_admin")
+                        rs.getBoolean("is_admin"),
+                        rs.getObject("salt", java.util.UUID.class)
                     ));
                 }
             }
@@ -188,9 +204,18 @@ public class UsersDAO {
     /**
      * takes in a username and password and returns the User object if found
      */
+    // updated hash
     public User getUserAuth(String username, String password) throws SQLException {
         
-        String sql = "SELECT user_id, username, password, is_admin FROM users where username = ? AND password = ?";
+        String sql = """
+
+        SELECT user_id, username, password, salt, is_admin
+        FROM users
+        WHERE username = ?
+        AND ENCODE(SHA256((? || salt)::bytea), 'hex') = password;
+
+        """;
+
         try(
             Connection conn = db.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -205,7 +230,8 @@ public class UsersDAO {
                     rs.getInt("user_id"),
                     rs.getString("username"),
                     rs.getString("password"),
-                    rs.getBoolean("is_admin")
+                    rs.getBoolean("is_admin"),
+                    rs.getObject("salt",java.util.UUID.class) // need to import UUID
                 );  
             
             } else {

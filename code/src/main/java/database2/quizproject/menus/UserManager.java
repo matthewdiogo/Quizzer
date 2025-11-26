@@ -74,7 +74,7 @@ public class UserManager {
                         System.out.println(ColorCodes.colorString("User id does not exist.", ColorCodes.YELLOW));
                         
                     // user already promoteed   
-                    }  else if (!dao.isAlreadyAdmin(action)) {
+                    }  else if (dao.isAlreadyAdmin(action)) {
                         ColorCodes.clearScreen();
                         System.out.println(ColorCodes.colorString("User is already admin.", ColorCodes.YELLOW));
                         

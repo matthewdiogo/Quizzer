@@ -2,6 +2,7 @@ package database2.quizproject.menus;
 
 import java.sql.SQLException;
 import java.util.Scanner;
+import java.util.UUID;
 
 import database2.quizproject.classes.User;
 import database2.quizproject.dao.UsersDAO;
@@ -43,8 +44,10 @@ public class Authentication {
             passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
         }
 
+
         // create a user obj with gatherede info
-        User newUser = new User(username, passConfirm, false);
+        UUID salt = UUID.randomUUID(); // create a salt
+        User newUser = new User(username, passConfirm, false, salt);
 
         try {
             dao.addUser(newUser);
