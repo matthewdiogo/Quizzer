@@ -12,18 +12,7 @@ DROP TABLE IF EXISTS answers,
                       quizzes,
                       users
 CASCADE;
-
--- testing
-SELECT user_id, username, password, salt, is_admin
-FROM users
-WHERE username = 'xx'
-AND ENCODE(SHA256(('xx' || salt)::bytea), 'hex') = password;
-
-select ENCODE(SHA256(('xx' || salt)::bytea), 'hex') from users where username = 'xx'
-
-
-select * from users;
-
+-- NEW, Create Users table with salt!
 CREATE TABLE users (
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,

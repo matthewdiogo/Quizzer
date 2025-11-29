@@ -38,12 +38,16 @@ public class UsersDAO {
         String sql = """
                 
         INSERT INTO users (
-        username,
-        password,
-        salt,
-        is_admin
+            username,
+            password,
+            salt,
+            is_admin
         )
-        VALUES (?,ENCODE(SHA256(?::bytea), 'hex'), ?, ?)
+        VALUES (
+            ?,
+            ENCODE(SHA256(?::text::bytea || ?::text::bytea), 'hex'),
+            ?,
+            ?)
                 
         """;
 
@@ -51,8 +55,9 @@ public class UsersDAO {
              PreparedStatement ps = conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, user.getUsername());
                 ps.setString(2, user.getPassword());
-                ps.setBoolean(4, user.isAdmin());
                 ps.setObject(3, user.getSalt()); // made object for uuid
+                ps.setObject(4, user.getSalt()); // made object for uuid
+                ps.setBoolean(5, user.isAdmin());
                 ps.executeUpdate();
 
                 // for generated keys
