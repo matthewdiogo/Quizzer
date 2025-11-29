@@ -73,7 +73,6 @@ public class Player {
         List<Quizzes> allQuizzes = quizDao.getAllQuizzess();
         if (allQuizzes.isEmpty()) {
             System.out.println(ColorCodes.colorString("There are no quizzes yet. Please come back later.", ColorCodes.YELLOW));
-            System.out.println("");
         } else {
             
             // Print quiz menu
@@ -156,7 +155,7 @@ public class Player {
         // make sure the user has at least 1 quiz and 1 question
         if (nonEmpty.size() == 0){
             ColorCodes.clearScreen();
-            System.out.println(ColorCodes.colorString("You have no quizzes to play!, Please check back later...", ColorCodes.GREEN));
+            System.out.println(ColorCodes.colorString("You have no quizzes to play!, Please check back later...", ColorCodes.YELLOW));
         // if then, ask them to add quiestions to quizzes    
         } else {
 

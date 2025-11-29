@@ -58,6 +58,7 @@ public class Authentication {
             // if its the first user in the db, set admin to true!
             if (newUser.getUserId() == 1) {
                 dao.promote(newUser.getUserId());
+                newUser.setAdmin(true);
                 ColorCodes.clearScreen();
                 System.out.println(ColorCodes.colorString("Welcome first user! Your admin!", ColorCodes.GREEN));
             }
