@@ -2,6 +2,7 @@ package database2.quizproject.menus;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -173,6 +174,7 @@ public class Player {
                 Quizzes chosenQuiz = nonEmpty.get(quizChoice - 1);
                 int quizId = chosenQuiz.getQuizId();
                 List<Questions> quizQuestions = quizDao.getQuestionsInQuiz(quizId);
+                Collections.shuffle(quizQuestions); // added shuffle questions
 
                 // Play the quiz
                 int points = 0;
