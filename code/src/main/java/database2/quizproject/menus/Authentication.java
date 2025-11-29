@@ -33,15 +33,15 @@ public class Authentication {
 
         // passwords, and check match
         ColorCodes.clearScreen();
-        String passFirst = InputHandling.stringVerify(reader, "Enter a password:");
+        String passFirst = InputHandling.passVerify(reader, "Enter a password: (must have at least 1 number, 1 uppercase, 1 lowercase, and 3 characters)");
         ColorCodes.clearScreen();
-        String passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
+        String passConfirm = InputHandling.readPassword(reader, "Confirm password:");
         while (!(passFirst.equals(passConfirm))) {
             ColorCodes.clearScreen();
-            String message = ColorCodes.colorString("Passwords don't match, enter a new password: ", ColorCodes.RED);
-            passFirst = InputHandling.stringVerify(reader, message);
+            String message = ColorCodes.colorString("Passwords don't match, enter a new password: (must have at least 1 number, 1 uppercase, 1 lowercase, and 3 characters)", ColorCodes.RED);
+            passFirst = InputHandling.passVerify(reader, message);
             ColorCodes.clearScreen();
-            passConfirm = InputHandling.stringVerify(reader, "Confirm password:");
+            passConfirm = InputHandling.readPassword(reader, "Confirm password:");
         }
 
 
@@ -61,6 +61,9 @@ public class Authentication {
                 ColorCodes.clearScreen();
                 System.out.println(ColorCodes.colorString("Welcome first user! Your admin!", ColorCodes.GREEN));
             }
+
+            // NEW! send them directly to login
+            Admin.check(reader, newUser);
 
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
