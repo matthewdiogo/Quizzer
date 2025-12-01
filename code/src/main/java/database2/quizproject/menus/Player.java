@@ -136,7 +136,7 @@ public class Player {
         } else {
             System.out.println(ColorCodes.colorString("Your Scores:", ColorCodes.BLUE));
             for (Scores s : myScores) {
-                String quizTitle = quizTitleMap.getOrDefault(s.getQuizId(), "Unknown Quiz"); // new
+                String quizTitle = quizTitleMap.get(s.getQuizId()); // new, get the title with the associated id in hashmap
                 // System.out.println("Quiz: "+ s.getQuizId()+", Points:" +s.getPoints()+", Time: "+s.getTime() + "s"); 
                 System.out.println(quizTitle+" | Points: " +s.getPoints()+" | Time: "+s.getTime() + "s"); 
             }
