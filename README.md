@@ -186,7 +186,7 @@ No unit testing for this program
 
 ## Authors
 Matthew Maldari
-@Dawson College
+@DawsonCollege
 
 ## License
 

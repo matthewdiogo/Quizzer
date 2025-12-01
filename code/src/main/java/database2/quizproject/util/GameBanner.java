@@ -26,7 +26,7 @@ public class GameBanner {
 '       \\   \\ .'`--"  `--`----'    |  ,   / `---'        `---'         \\   \\  /           
 '        `---`                      ---`-'                              `----'            
 '                                                                                                                                                                        
-                                                                                    
+                                            © 2025 Matthew Maldari. All rights reserved.                                                  
                                                         
 """;
 

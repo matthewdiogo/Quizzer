@@ -11,7 +11,6 @@ import database2.quizproject.classes.User;
 import database2.quizproject.dao.QuestionsDAO;
 import database2.quizproject.dao.QuizzesDAO;
 import database2.quizproject.util.ColorCodes;
-import database2.quizproject.util.DbConnection;
 import database2.quizproject.util.InputHandling;
 
 /**
@@ -23,16 +22,25 @@ import database2.quizproject.util.InputHandling;
 
 public class QuestionManager {
 
-    public static void addQuestionToQuiz(Scanner reader, User userAuth) throws SQLException {
+    // fields
+    private QuestionsDAO qDao;
+    private QuizzesDAO quizDao;
+    private Scanner reader;
+    private User userAuth;
 
-        // setup
-        DbConnection db = new DbConnection();
-        QuestionsDAO qDao = new QuestionsDAO(db);
-        QuizzesDAO quizDao = new QuizzesDAO(db);
+    // constructor
+    public QuestionManager(QuestionsDAO qDao, QuizzesDAO quizDao, Scanner reader, User userAuth) {
+        this.qDao = qDao;
+        this.quizDao = quizDao;
+        this.reader = reader;
+        this.userAuth = userAuth;
+    }
+
+    public void addQuestionToQuiz() throws SQLException {
 
         // setup user's questions & quiz lists
-        List<Questions> questionsList = qDao.getQuestionsByUser(userAuth.getUserId());
-        List<Quizzes> quizList = quizDao.getQuizzesByUser(userAuth.getUserId());
+        List<Questions> questionsList = this.qDao.getQuestionsByUser(this.userAuth.getUserId());
+        List<Quizzes> quizList = this.quizDao.getQuizzesByUser(this.userAuth.getUserId());
 
         // setup user's question ids available to them
         List<Integer> questionIds = new ArrayList<>();
@@ -64,7 +72,7 @@ public class QuestionManager {
                 listofQuestions += (i + 1) + ") " + q.getQuestionText() + " (ID: " + q.getQuestionId() + ")\n";
             }
             // get user input
-            int questionNumber = InputHandling.intRange(reader, listofQuestions, 1, questionsList.size());
+            int questionNumber = InputHandling.intRange(this.reader, listofQuestions, 1, questionsList.size());
 
             // get the actual object instead of the numbered list input
             Questions chosenQuestion = questionsList.get(questionNumber - 1);
@@ -79,14 +87,14 @@ public class QuestionManager {
                 listofQuizzes += (i + 1) + ") " + q.getTitle() + " (ID: " + q.getQuizId() + ")\n";
             }
             // get user input
-            int quizNumber = InputHandling.intRange(reader, listofQuizzes, 1, quizList.size());
+            int quizNumber = InputHandling.intRange(this.reader, listofQuizzes, 1, quizList.size());
 
             // get the actual object instead of the numbered list input
             Quizzes chosenQuiz = quizList.get(quizNumber - 1);
             int quizId = chosenQuiz.getQuizId();
 
             // add question to a quiz
-            if(qDao.addQuestionToQuiz(quizId, questionId)) {
+            if(this.qDao.addQuestionToQuiz(quizId, questionId)) {
                 ColorCodes.clearScreen();
                 System.out.println(ColorCodes.colorString("This question is already in the quiz.", ColorCodes.YELLOW));
             } else {
@@ -100,21 +108,16 @@ public class QuestionManager {
     }
 
     // method to remove question from a quiz
-    public static void removeQuestionFromQuiz(Scanner reader, User userAuth) throws SQLException {
-
-        // setup
-        DbConnection db = new DbConnection();
-        QuestionsDAO qDao = new QuestionsDAO(db);
-        QuizzesDAO quizDao = new QuizzesDAO(db);
+    public void removeQuestionFromQuiz() throws SQLException {
 
         // setup user's questions & quiz lists
-        List<Questions> questionsList = qDao.getQuestionsByUser(userAuth.getUserId());
-        List<Quizzes> quizList = quizDao.getQuizzesByUser(userAuth.getUserId());
+        List<Questions> questionsList = this.qDao.getQuestionsByUser(this.userAuth.getUserId());
+        List<Quizzes> quizList = this.quizDao.getQuizzesByUser(this.userAuth.getUserId());
 
        // get only quizzes with at least one question
         List<Quizzes> nonEmpty = new ArrayList<>();
         for (Quizzes q : quizList) {
-            if (quizDao.quizHasQuestions(q.getQuizId())) {
+            if (this.quizDao.quizHasQuestions(q.getQuizId())) {
                 nonEmpty.add(q);
             }
         }
@@ -141,13 +144,13 @@ public class QuestionManager {
                 listofQuizzes += (i + 1) + ") " + q.getTitle() + " (ID: " + q.getQuizId() + ")\n";
             }
             // get user input
-            int quizNumber = InputHandling.intRange(reader, listofQuizzes, 1, nonEmpty.size());
+            int quizNumber = InputHandling.intRange(this.reader, listofQuizzes, 1, nonEmpty.size());
 
             // get the actual object instead of the numbered list input
             Quizzes chosenQuiz = nonEmpty.get(quizNumber - 1);
             int quizId = chosenQuiz.getQuizId();
 
-            List<Questions> quizQuestions = quizDao.getQuestionsInQuiz(quizId);
+            List<Questions> quizQuestions = this.quizDao.getQuestionsInQuiz(quizId);
 
             // print questions inside of selected quiz
             ColorCodes.clearScreen();
@@ -157,14 +160,14 @@ public class QuestionManager {
                 listofQuestions += (i + 1) + ") " + q.getQuestionText() + " (ID: " + q.getQuestionId() + ")\n";
             }
             // get user input
-            int questionNumber = InputHandling.intRange(reader, listofQuestions, 1, quizQuestions.size());
+            int questionNumber = InputHandling.intRange(this.reader, listofQuestions, 1, quizQuestions.size());
 
             // get the actual object instead of the numbered list input
             Questions chosenQuestion = quizQuestions.get(questionNumber - 1);
             int questionId = chosenQuestion.getQuestionId();
 
             // add question to a quiz
-            qDao.removeQuestionFromQuiz(quizId, questionId);
+            this.qDao.removeQuestionFromQuiz(quizId, questionId);
             ColorCodes.clearScreen();
             System.out.println(ColorCodes.colorString("Removed question from quiz!", ColorCodes.RED));
 
