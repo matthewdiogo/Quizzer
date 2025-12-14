@@ -9,6 +9,67 @@ import java.util.Scanner;
 
 public class InputHandling {
 
+    /**
+     * Helper method to ask user password & make sure its not empty, no whitespaces, and follows requirements
+     * @param reader to import scanner
+     * @param message used to easily print the message from the method
+     * @returns String password
+     */
+    public static String passVerify(Scanner reader, String message) {
+
+        while(true) {
+
+            String password = "";
+
+            // prints message
+            System.out.println(message);
+
+            // asks user
+            password = reader.nextLine();
+
+            // counts
+            int upper = 0;
+            int lower = 0;
+            int num = 0;
+            boolean isValid = false;
+
+            // check if pass has at least 1 upper, lower and num chars
+            for (int i=0; i<password.length(); i++){
+                char c = password.charAt(i);
+                if (c >= 'A' && c <= 'Z') {
+                    upper++;
+                }
+                if (c >= 'a' && c <= 'z') {
+                    lower++;
+                }
+                if (c >= '0' && c <= '9') {
+                    num++;
+                }
+            }
+
+            // if length over 3 and at least of each type
+            if (password.length() >= 3 && upper>=1 && lower>=1 && num>=1) {
+                isValid = true;
+            } 
+
+            // checks
+			if (password.isEmpty()){
+                 ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Input can't be empty!", ColorCodes.RED));
+            } else if (password.contains(" ")) {
+                 ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Input can't have spaces!", ColorCodes.RED));
+            } else if (!isValid) {
+                 ColorCodes.clearScreen();
+                System.out.println(ColorCodes.colorString("Password requirements not met!", ColorCodes.RED));
+            } else {
+                return password;
+			}
+        }
+    }
+
+
+
 
     // veryfy string input
     public static String stringVerify(Scanner reader, String message) {
@@ -46,11 +107,11 @@ public class InputHandling {
 
             // asks user
             char pw[] = System.console().readPassword();
-            input = new String(pw).trim();
+            input = new String(pw);
         
             // verify string
 			if (!input.isEmpty()){
-                return input.toLowerCase(); // handle lowercase here
+                return input;
 			} else {
                 ColorCodes.clearScreen();
                 System.out.println(ColorCodes.colorString("Input can't be empty!", ColorCodes.RED));

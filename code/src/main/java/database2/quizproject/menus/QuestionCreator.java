@@ -10,7 +10,6 @@ import database2.quizproject.classes.User;
 import database2.quizproject.dao.AnswersDAO;
 import database2.quizproject.dao.QuestionsDAO;
 import database2.quizproject.util.ColorCodes;
-import database2.quizproject.util.DbConnection;
 import database2.quizproject.util.InputHandling;
 
 /**
@@ -21,30 +20,47 @@ import database2.quizproject.util.InputHandling;
 
 public class QuestionCreator {
 
-    public static void menu(Scanner reader, User userAuth) throws SQLException {
+
+    // fields
+    private QuestionsDAO qDao;
+    private AnswersDAO aDao;
+    private QuestionManager questionManager;
+    private Scanner reader;
+    private User userAuth;
+
+    // constrcutor
+    public QuestionCreator(QuestionsDAO qDao, AnswersDAO aDao, QuestionManager questionManager, Scanner reader, User userAuth) {
+        this.qDao = qDao;
+        this.aDao = aDao;
+        this.questionManager = questionManager;
+        this.reader = reader;
+        this.userAuth = userAuth;
+    }
+
+    public void menu() throws SQLException {
 
         // menu loop for questions menu
         boolean menu = true;
         while (menu) {
             System.out.println(ColorCodes.colorString("Question settings:", ColorCodes.BLUE));
-            int choice = InputHandling.intRange(reader, "\n1. 📝 Create Multiple Choice\n2. ✏️  Create Short Answer\n3. ➕ Add question to a quiz.\n4. ❌ Remove a question from a quiz.\n5. ⬅️  Go back", 1, 5);
+            int choice = InputHandling.intRange(this.reader, "\n1. 📝 Create Multiple Choice\n2. ✏️  Create Short Answer\n3. ➕ Add question to a quiz.\n4. ❌ Remove a question from a quiz.\n5. ⬅️  Go back", 1, 5);
             // create multiple
             if (choice == 1) {
                 ColorCodes.clearScreen();
-                multiple(reader, userAuth);
+                multiple();
             // create short
             } else if (choice == 2) {
                 ColorCodes.clearScreen();
-                shortAnswer(reader, userAuth);
+                shortAnswer();
             // Add question to quiz
             } else if (choice == 3) {
                 ColorCodes.clearScreen();
-                QuestionManager.addQuestionToQuiz(reader, userAuth);
+                questionManager.addQuestionToQuiz();
                 
             }// Remove question from quiz
             else if (choice == 4) {
                 ColorCodes.clearScreen();
-                QuestionManager.removeQuestionFromQuiz(reader, userAuth);
+                questionManager.removeQuestionFromQuiz();
             }
             // Go back
             else if (choice == 5) {
@@ -56,17 +72,13 @@ public class QuestionCreator {
     }
 
     // create multiple choice question
-    public static void multiple(Scanner reader, User userAuth) throws SQLException {
-
-        // setup
-        DbConnection db = new DbConnection();
-        QuestionsDAO qDao = new QuestionsDAO(db);
+    public void multiple() throws SQLException {
 
         // create question and text
         ColorCodes.clearScreen();
         String text = InputHandling.stringVerify(reader, "Enter the question text:");
         Questions question = new Questions(text, "multiple", userAuth.getUserId());
-        qDao.addQuestion(question);
+        this.qDao.addQuestion(question);
 
         ColorCodes.clearScreen();
         int numOptions = InputHandling.intVerify(reader, "How many options?");
@@ -86,7 +98,7 @@ public class QuestionCreator {
 
             Options opt = new Options(question.getQuestionId(), optText, isCorrect);
             // keep adding
-            qDao.addOption(opt);
+            this.qDao.addOption(opt);
         }
 
         ColorCodes.clearScreen();
@@ -96,26 +108,21 @@ public class QuestionCreator {
     }
 
     // create shortAnswer
-    public static void shortAnswer(Scanner reader, User userAuth) throws SQLException {
-        
-        // setup
-        DbConnection db = new DbConnection();
-        QuestionsDAO qDao = new QuestionsDAO(db);
-        AnswersDAO aDao = new AnswersDAO(db);
+    public void shortAnswer() throws SQLException {
 
         // ask user question
         ColorCodes.clearScreen();
-        String text = InputHandling.stringVerify(reader, "Enter the question text:");
-        Questions question = new Questions(text, "short answer", userAuth.getUserId());
-        qDao.addQuestion(question);
+        String text = InputHandling.stringVerify(this.reader, "Enter the question text:");
+        Questions question = new Questions(text, "short answer", this.userAuth.getUserId());
+        this.qDao.addQuestion(question);
 
         // ask user answer
         ColorCodes.clearScreen();
-        String correct = InputHandling.stringVerify(reader, "Enter the question answer:");
+        String correct = InputHandling.stringVerify(this.reader, "Enter the question answer:");
 
         // create answer
         Answers answer = new Answers(question.getQuestionId(), correct);
-        aDao.addShortAnswer(answer);
+        this.aDao.addShortAnswer(answer);
         ColorCodes.clearScreen();
         System.out.println(ColorCodes.colorString("Short-answer question created.", ColorCodes.GREEN));
         System.out.println("");

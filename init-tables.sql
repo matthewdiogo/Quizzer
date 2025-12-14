@@ -3,7 +3,7 @@ CREATE database quizgame;
 -- drop
 DROP DATABASE quizgame;
 
--- drop tables if exists (cascade)
+
 DROP TABLE IF EXISTS answers,
                       options,
                       quiz_questions,
@@ -12,15 +12,12 @@ DROP TABLE IF EXISTS answers,
                       quizzes,
                       users
 CASCADE;
-
-
--- create tables
-
--- Users Table
+-- NEW, Create Users table with salt!
 CREATE TABLE users (
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
+    salt UUID NOT NULL,
     is_admin BOOLEAN DEFAULT FALSE
 );
 
