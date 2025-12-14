@@ -92,7 +92,7 @@ public class ScoresDAO {
                         rs.getInt("user_id"),
                         rs.getInt("quiz_id"),
                         rs.getInt("points"),
-                        rs.getInt("time_taken")
+                        rs.getDouble("time_taken")
                     ));
                 }
         }
