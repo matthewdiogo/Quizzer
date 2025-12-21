@@ -36,7 +36,7 @@ public class QuestionManager {
         this.userAuth = userAuth;
     }
 
-    public void addQuestionToQuiz() throws SQLException {
+    public void addQuestionToQuiz() {
 
         // setup user's questions & quiz lists
         List<Questions> questionsList = this.qDao.getQuestionsByUser(this.userAuth.getUserId());
@@ -108,7 +108,7 @@ public class QuestionManager {
     }
 
     // method to remove question from a quiz
-    public void removeQuestionFromQuiz() throws SQLException {
+    public void removeQuestionFromQuiz() {
 
         // setup user's questions & quiz lists
         List<Questions> questionsList = this.qDao.getQuestionsByUser(this.userAuth.getUserId());

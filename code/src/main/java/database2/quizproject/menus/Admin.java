@@ -42,7 +42,7 @@ public class Admin {
     }
 
     // method will send user to the correct menu select either admin or player
-    public void check() throws SQLException {
+    public void check() {
         
         if (this.userAuth.isAdmin()) {
                adminSelect(); // go to admin menu
@@ -54,7 +54,7 @@ public class Admin {
     }
 
     // admin select (go to player or admin menu)
-    public void adminSelect() throws SQLException {
+    public void adminSelect() {
 
         // loop
         boolean adminSelect = true;
@@ -85,7 +85,7 @@ public class Admin {
     }
 
     // admin Menu
-    public void adminMenu() throws SQLException {
+    public void adminMenu() {
 
         boolean adminMenu = true;
         while (adminMenu) {

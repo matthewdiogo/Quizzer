@@ -25,7 +25,7 @@ public class QuestionsDAO {
      * takes in a Questions object and adds it to the database
      * method @returns void
      */
-    public void addQuestion(Questions question) throws SQLException {
+    public void addQuestion(Questions question) {
 
         // validation, should probably add more later
         if (question == null) {
@@ -46,8 +46,9 @@ public class QuestionsDAO {
                 if (rs.next()) {
                 question.setQuestionId(rs.getInt(1));
             }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
-    
     }
 
 
@@ -55,13 +56,12 @@ public class QuestionsDAO {
      * takes in a userId and returns a list of Questions created by that user
      * method @returns list of Questions by specific user
      */
-    public List<Questions> getQuestionsByUser(int userId) throws SQLException {
+    public List<Questions> getQuestionsByUser(int userId) {
 
         List<Questions> question = new ArrayList<>();
         String sql = "SELECT * FROM questions WHERE created_by = ? ORDER BY question_id";
 
-        try (
-            Connection conn = db.getConnection();
+        try (Connection conn = db.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {
 
                 ps.setInt(1, userId);
@@ -74,7 +74,9 @@ public class QuestionsDAO {
                         rs.getInt("created_by")
                     ));
                 }
-            }
+            } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
 
         return question;
     }
@@ -84,7 +86,7 @@ public class QuestionsDAO {
      * takes in a quizId and questionId and adds the question to the quiz
      * method @returns boolean
      */
-    public boolean addQuestionToQuiz(int quizId, int questionId) throws SQLException {
+    public boolean addQuestionToQuiz(int quizId, int questionId) {
 
         // Check if already exists
         String check = "SELECT 1 FROM quiz_questions WHERE quiz_id = ? AND question_id = ?";
@@ -99,7 +101,6 @@ public class QuestionsDAO {
                 ResultSet rs = checkPS.executeQuery();
 
                 if (rs.next()) {
-                    // if rs return result
                     return true;
                 } else {
                     insertPS.setInt(1, quizId);
@@ -108,8 +109,10 @@ public class QuestionsDAO {
                     return false;
                 }
             
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
         }
-
     }
 
 
@@ -117,13 +120,15 @@ public class QuestionsDAO {
      * takes in a quizId and questionId and removes the question from the quiz
      * method @returns void
      */
-    public void removeQuestionFromQuiz(int quizId, int questionId) throws SQLException {
+    public void removeQuestionFromQuiz(int quizId, int questionId) {
         String sql = "DELETE FROM quiz_questions WHERE quiz_id = ? AND question_id = ?";
         try (Connection conn = db.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, quizId);
             ps.setInt(2, questionId);
             ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -132,7 +137,7 @@ public class QuestionsDAO {
      * takes in an Options object and adds it to the database
      * method @returns void
      */
-    public void addOption(Options option) throws SQLException {
+    public void addOption(Options option) {
 
         // validation, should probably add more later
         if (option == null) {
@@ -147,6 +152,8 @@ public class QuestionsDAO {
                 ps.setString(2, option.getOptionText());
                 ps.setBoolean(3, option.getCorrect());
                 ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
     }
 

@@ -39,7 +39,7 @@ public class Authentication {
     }
 
     // Sign Up
-    public void signUp() throws SQLException {
+    public void signUp() {
 
         // ask user
         ColorCodes.clearScreen();

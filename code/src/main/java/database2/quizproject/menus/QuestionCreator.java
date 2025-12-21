@@ -37,7 +37,7 @@ public class QuestionCreator {
         this.userAuth = userAuth;
     }
 
-    public void menu() throws SQLException {
+    public void menu() {
 
         // menu loop for questions menu
         boolean menu = true;
@@ -72,7 +72,7 @@ public class QuestionCreator {
     }
 
     // create multiple choice question
-    public void multiple() throws SQLException {
+    public void multiple() {
 
         // create question and text
         ColorCodes.clearScreen();
@@ -108,7 +108,7 @@ public class QuestionCreator {
     }
 
     // create shortAnswer
-    public void shortAnswer() throws SQLException {
+    public void shortAnswer() {
 
         // ask user question
         ColorCodes.clearScreen();

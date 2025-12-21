@@ -24,7 +24,7 @@ public class QuizzesDAO {
      * takes in a Quizzes object and adds it to the database
      * method @returns void
      */
-    public void addQuiz(Quizzes quiz) throws SQLException {
+    public void addQuiz(Quizzes quiz) {
 
         // validation, should probably add more later
         if (quiz == null) {
@@ -45,6 +45,10 @@ public class QuizzesDAO {
                     quiz.setQuizId(rs.getInt(1));
                 }
         }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     
     }
 
@@ -52,7 +56,7 @@ public class QuizzesDAO {
      * takes in a quiz id and checks if it exists in the database
      * method @returns booelean
      */
-    public boolean quizIDExists(int id) throws SQLException {
+    public boolean quizIDExists(int id) {
 
         // validation
         if (id <= 0) {
@@ -68,14 +72,13 @@ public class QuizzesDAO {
 
                 ps.setInt(1, id);
                 ResultSet rs = ps.executeQuery();
-
-                if (rs.next()) {
-                    return true; // quiz exists
-                } else {
-                    return false; // quiz doesnt exist available
-                } 
-                
+                return rs.next();
             }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
 
     }
 
@@ -83,7 +86,7 @@ public class QuizzesDAO {
      * takes in a quizId and userId and deletes the quiz from the database
      * method @returns boolean, true if deleted, false if not
      */
-    public boolean deleteQuiz(int quizId, int userId) throws SQLException {
+    public boolean deleteQuiz(int quizId, int userId) {
 
         // validation
         if (quizId <= 0) {
@@ -103,13 +106,17 @@ public class QuizzesDAO {
 
 
         }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
     }
 
 
     /**
      * takes in a userId and returns a list of Quizzes created by that user
      */
-    public List<Quizzes> getQuizzesByUser(int user) throws SQLException {
+    public List<Quizzes> getQuizzesByUser(int user) {
 
         List<Quizzes> quizlist = new ArrayList<>();
         String sql = "SELECT * FROM quizzes WHERE created_by = ?";
@@ -131,6 +138,10 @@ public class QuizzesDAO {
                 }
         }
 
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
         return quizlist;
     }
 
@@ -138,7 +149,7 @@ public class QuizzesDAO {
     /**
      * takes in no parameters and returns a list of all Quizzes in the database
      */
-    public List<Quizzes> getAllQuizzess() throws SQLException {
+    public List<Quizzes> getAllQuizzess() {
 
         List<Quizzes> quizlist = new ArrayList<>();
         String sql = "SELECT * FROM quizzes ORDER BY quiz_id";
@@ -156,6 +167,10 @@ public class QuizzesDAO {
                 }
             }
 
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
         return quizlist;
     }
 
@@ -164,7 +179,7 @@ public class QuizzesDAO {
      * takes in a quizId and checks if it has questions associated with it
      * method @returns boolean
      */
-    public boolean quizHasQuestions(int quizId) throws SQLException {
+    public boolean quizHasQuestions(int quizId) {
         
         String sql = "SELECT COUNT(*) FROM quiz_questions WHERE quiz_id = ?";
         try (Connection conn = db.getConnection();
@@ -174,13 +189,19 @@ public class QuizzesDAO {
             ResultSet rs = ps.executeQuery();
             rs.next();
             return rs.getInt(1) > 0;
+            
+        }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
         }
     }
 
     /**
      * takes in a quizId and returns a list of Questions associated with that quiz
      */
-    public List<Questions> getQuestionsInQuiz(int quizId) throws SQLException {
+    public List<Questions> getQuestionsInQuiz(int quizId) {
 
     String sql = """
 
@@ -207,6 +228,11 @@ public class QuizzesDAO {
             ));
         }
     }
+
+    catch (SQLException e) {
+        System.out.println(e.getMessage());
+    }
+    
     return list;
 }
     

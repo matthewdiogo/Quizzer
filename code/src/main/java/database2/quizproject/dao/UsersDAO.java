@@ -18,7 +18,7 @@ public class UsersDAO {
     /**
      * takes in a User object and adds it to the database
      */
-    public void addUser(User user) throws SQLException {
+    public void addUser(User user) {
 
         // validation
         if (user == null) {
@@ -67,12 +67,15 @@ public class UsersDAO {
                     user.setUserId(genID);
                 } // so using generated keys, we can now properly display the generated user id
         }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     /**
      * takes in a userId and deletes that user from the database
      */
-    public void deleteUser(int userId) throws SQLException {
+    public void deleteUser(int userId) {
 
         // validation
         if (userId <= 0) {
@@ -86,6 +89,9 @@ public class UsersDAO {
             ps.setInt(1, userId);
             ps.executeUpdate();
         }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     
@@ -93,7 +99,7 @@ public class UsersDAO {
      * takes in a username and checks if it exists in the database
      * method @returns booelean
      */
-    public boolean usernameExist(String username) throws SQLException {
+    public boolean usernameExist(String username) {
 
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Username cant be empty!");
@@ -108,14 +114,14 @@ public class UsersDAO {
 
                 ps.setString(1, username);
                 ResultSet rs = ps.executeQuery();
-
-                if (rs.next()) {
-                    return true; // username exists
-                } else {
-                    return false; // username available
-                } 
+                return rs.next();
                 
             }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
 
     }
 
@@ -123,7 +129,7 @@ public class UsersDAO {
      * takes in a userId and checks if it exists in the database
      * method @returns booelean
      */
-    public boolean userIDExists(int id) throws SQLException {
+    public boolean userIDExists(int id) {
 
         // validation
         if (id <= 0) {
@@ -139,21 +145,21 @@ public class UsersDAO {
 
                 ps.setInt(1, id);
                 ResultSet rs = ps.executeQuery();
-
-                if (rs.next()) {
-                    return true; // userid exists
-                } else {
-                    return false; // userid available
-                } 
+                return rs.next();
                 
             }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return false;
+        }
 
     }
 
     /**
      * takes in no parameters and returns a list of all Users in the database
      */
-    public List<User> getAllUsers() throws SQLException {
+    public List<User> getAllUsers() {
         List<User> users = new ArrayList<>();
         String sql = "SELECT * FROM users ORDER BY user_id";
 
@@ -172,6 +178,10 @@ public class UsersDAO {
                 }
             }
 
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
         return users;
     }
 
@@ -179,7 +189,7 @@ public class UsersDAO {
     /**
      * takes in no parameters and returns the total number of users in the database
      */
-    public int totalUserNum() throws SQLException {
+    public int totalUserNum() {
          return getAllUsers().size();
     }
 
@@ -187,7 +197,7 @@ public class UsersDAO {
     /**
      * takes in a userId and returns the username associated with that id
      */
-    public String getUsernameById(int userId) throws SQLException {
+    public String getUsernameById(int userId) {
         String sql = "SELECT user_id, username, password FROM users WHERE user_id = ?";
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -200,7 +210,10 @@ public class UsersDAO {
             } else {
                 return null; // or throw an exception if preferred
             }
-            
+        }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return null;
         }
     }
 
@@ -210,7 +223,7 @@ public class UsersDAO {
      * takes in a username and password and returns the User object if found
      */
     // updated hash
-    public User getUserAuth(String username, String password) throws SQLException {
+    public User getUserAuth(String username, String password) {
         
         String sql = """
 
@@ -245,12 +258,16 @@ public class UsersDAO {
 
 
         }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
     }
 
     /**
      * takes in a userId and promotes that user to admin
      */
-    public void promote(int userId) throws SQLException {
+    public void promote(int userId) {
 
         String sql = "UPDATE users SET is_admin = true WHERE user_id = ?";
 
@@ -261,6 +278,10 @@ public class UsersDAO {
             ps.setInt(1, userId);
             ps.executeUpdate();
         }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
 
@@ -269,7 +290,7 @@ public class UsersDAO {
      * takes in a userId and checks if the user is an admin
      * method @returns boolean
      */
-    public boolean isAlreadyAdmin(int userId) throws SQLException {
+    public boolean isAlreadyAdmin(int userId) {
     String sql = "SELECT is_admin FROM users WHERE user_id = ?";
     try (Connection conn = db.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -283,6 +304,11 @@ public class UsersDAO {
             return false; 
         }
         
+    }
+
+    catch (SQLException e) {
+        System.out.println(e.getMessage());
+        return false;
     }
 
 

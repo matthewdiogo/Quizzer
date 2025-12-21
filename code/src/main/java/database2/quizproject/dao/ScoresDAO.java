@@ -22,7 +22,7 @@ public class ScoresDAO {
     /**
      * takes in userId, quizId, points, and time_taken and adds a score to the database
      */
-    public void addScore(int userId, int quizId, int points, double time_taken) throws SQLException {
+    public void addScore(int userId, int quizId, int points, double time_taken) {
 
         String sql = "INSERT INTO scores (user_id, quiz_id, points, time_taken) VALUES (?, ?, ?, ?)";
         try (Connection conn = db.getConnection();
@@ -32,17 +32,15 @@ public class ScoresDAO {
             ps.setInt(3, points);
             ps.setDouble(4, time_taken);
             ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
         }
     }
-
-
-
-
 
     /**
      * takes in a userId and returns a list of Scores by that user
      */
-    public List<Scores> getScoresByUser(int user) throws SQLException {
+    public List<Scores> getScoresByUser(int user) {
 
         List<Scores> scoreList = new ArrayList<>();
         String sql = "SELECT * FROM scores WHERE user_id = ?";
@@ -67,13 +65,17 @@ public class ScoresDAO {
                 }
         }
 
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
         return scoreList;
     }
 
     /**
      * takes in a quizId and returns a list of top 3 Scores for that quiz
      */
-    public List<Scores> getTop3(int quizId) throws SQLException {
+    public List<Scores> getTop3(int quizId) {
 
         List<Scores> scoreList = new ArrayList<>();
         String sql = "SELECT * FROM scores WHERE quiz_id = ? ORDER BY points DESC, time_taken ASC LIMIT 3";
@@ -96,6 +98,9 @@ public class ScoresDAO {
                     ));
                 }
         }
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
 
         return scoreList;
     }
@@ -104,7 +109,7 @@ public class ScoresDAO {
     /**
      * takes in no parameters and returns a list of all Scores in the database
      */
-    public List<Scores> getAllScores() throws SQLException {
+    public List<Scores> getAllScores() {
 
         List<Scores> scoreList = new ArrayList<>();
         String sql = "SELECT * FROM scores ORDER BY score_id";
@@ -123,6 +128,10 @@ public class ScoresDAO {
                     ));
                 }
             }
+
+        catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
 
         return scoreList;
     }

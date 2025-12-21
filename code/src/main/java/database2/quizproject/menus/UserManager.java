@@ -30,7 +30,7 @@ public class UserManager {
     }
 
     // manage user Menu
-    public void menu() throws SQLException {
+    public void menu() {
 
         // users menu loop
         boolean manageUsersMenu = true;

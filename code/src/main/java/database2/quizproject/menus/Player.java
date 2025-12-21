@@ -39,7 +39,7 @@ public class Player {
         this.aDao = aDao;
     }
 
-    public void menu() throws SQLException {
+    public void menu() {
 
         boolean playerMenu = true;
 
@@ -77,7 +77,7 @@ public class Player {
     }
 
 
-    public void top3() throws SQLException {
+    public void top3() {
 
         // if empty
         List<Quizzes> allQuizzes = this.quizDao.getAllQuizzess();
@@ -120,7 +120,7 @@ public class Player {
     }
 
     // show my scores
-    public void myScores() throws SQLException {
+    public void myScores() {
 
         // fetch all quizzes and map ids to titles, NEW! using hash map as seen recently in our java project 
         List<Quizzes> allQuizzes = this.quizDao.getAllQuizzess();
@@ -146,7 +146,7 @@ public class Player {
     }
 
     // play quiz game
-    public void playQuiz() throws SQLException {
+    public void playQuiz() {
         
         // get only quizzes with at least one question
         List<Quizzes> nonEmpty = new ArrayList<>();

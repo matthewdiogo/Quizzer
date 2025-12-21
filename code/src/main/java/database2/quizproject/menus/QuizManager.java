@@ -25,7 +25,7 @@ public class QuizManager {
         this.userAuth = userAuth;
     }
     // manage user Menu
-    public void menu() throws SQLException {
+    public void menu() {
 
         boolean manageQuizMenu = true;
 
