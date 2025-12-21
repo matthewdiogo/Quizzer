@@ -31,7 +31,7 @@ public class App {
     private ScoresDAO sDao;
 
     // constructor
-    public App() throws SQLException {
+    public App() {
         this.db = new DbConnection();
         this.reader = new Scanner(System.in);
         this.userDao = new UsersDAO(this.db);
@@ -43,12 +43,12 @@ public class App {
     }
 
     // Main
-    public static void main( String[] args ) throws SQLException {
+    public static void main( String[] args ) {
         new App().run();
     }
 
     // run game
-    public void run() throws SQLException {
+    public void run() {
         
         // Game Banner
         ColorCodes.clearScreen();
